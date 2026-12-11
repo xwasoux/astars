@@ -10,6 +10,7 @@
 - [../strategy/USE_CASES.ja.md](../strategy/USE_CASES.ja.md)
 - [decisions/0002-stage-2-source-splice-and-incremental-reparse.ja.md](decisions/0002-stage-2-source-splice-and-incremental-reparse.ja.md)
 - [decisions/0004-independent-source-diff-is-inferred.ja.md](decisions/0004-independent-source-diff-is-inferred.ja.md)
+- [decisions/0005-stage-3-minimum-operation-set.ja.md](decisions/0005-stage-3-minimum-operation-set.ja.md)
 
 ## この文書について
 
@@ -61,19 +62,19 @@ operationの意味を表す。
 
 段階ごとの候補:
 
-| Stage | Operation例                | 対象                          | Payload            |
-| ----- | -------------------------- | ----------------------------- | ------------------ |
-| 2     | ReplaceSource              | node span                     | text / bytes       |
-| 2     | DeleteSource               | node span                     | empty bytes        |
-| 3     | InsertBefore / InsertAfter | node relation                 | text / bytes       |
-| 3     | ReplaceNodeText            | structural target             | text / bytes       |
-| 5     | InsertNode                 | parent / sibling relation     | structural node    |
-| 5     | DeleteNode                 | structural node               | none               |
-| 5     | UpdateNode                 | structural node               | structural payload |
-| 5     | MoveSubtree                | source + destination relation | none               |
-| 5     | GraftSubtree               | destination relation          | external subtree   |
+| Stage | Operation例                         | 対象                          | Payload            | 状態 |
+| ----- | ------------------------------------ | ----------------------------- | ------------------ | ---- |
+| 2     | ReplaceSource                        | node span                     | text / bytes       | 実装済み(`replace`) |
+| 3     | DeleteSource                         | node span                     | empty bytes        | 決定(ADR 0005、`delete`) |
+| 3     | InsertBefore / InsertAfter           | node span境界                  | text / bytes       | 決定(ADR 0005) |
+| 3     | ReplaceNodeText(structural target)   | structural target             | text / bytes       | 未決定 |
+| 5     | InsertNode                           | parent / sibling relation     | structural node    | 未決定 |
+| 5     | DeleteNode                           | structural node                | none               | 未決定 |
+| 5     | UpdateNode                           | structural node                | structural payload | 未決定 |
+| 5     | MoveSubtree                          | source + destination relation | none               | 未決定(ADR 0005で見送り) |
+| 5     | GraftSubtree                         | destination relation           | external subtree   | 未決定 |
 
-この表は実装予定APIを確定するものではない。reference workflowで必要性を確認したoperationだけを追加する。
+この表は実装予定APIを確定するものではない。「決定」はADRで採用したが未実装、「未決定」は候補のままであることを示す。[ADR 0005](decisions/0005-stage-3-minimum-operation-set.ja.md)。
 
 ### Input State Reference
 
@@ -389,13 +390,15 @@ flowchart LR
 
 現在の`EditResult`はoperation valueを保持せず、treeとchange rangeを持つ。target ownership、operation serialization、replay、lineageは未実装である。
 
+`delete` / `insert_before` / `insert_after`は[ADR 0005](decisions/0005-stage-3-minimum-operation-set.ja.md)で決定済みだが未実装。
+
 ## Known Gaps
 
 - operation kind / payload / preconditionを値として保持しない
 - input state identityがない
 - NodeIdがforeign / staleか検証できない
 - target addressingがbinding側の手続き的な`find + field + source`に分散する
-- relative insertion APIがない
+- ~~relative insertion APIがない~~ → ADR 0005で`insert_before` / `insert_after`に決定(未実装)
 - application successとresult validityの型上の区別がない
 - edit resultがdeleted node provenanceを持たない
 - operation replay / serializationがない
@@ -404,7 +407,7 @@ flowchart LR
 
 ## Open Questions
 
-- Stage 3の最小operation集合を何にするか
+- ~~Stage 3の最小operation集合を何にするか~~ → ADR 0005で`delete` / `insert_before` / `insert_after`に決定(ReplaceNodeTextとambiguity guardは未決定のまま)
 - Operation / OperationResultを単一enumにするかlayer別型へ分けるか
 - input state identityとpreconditionをどこまで必須にするか
 - target addressをserialize可能にする最小形式は何か

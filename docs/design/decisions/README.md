@@ -48,6 +48,7 @@ Status: Proposed | Accepted | Superseded
 - [0002: Stage 2 Source Splice and Incremental Re-parse](0002-stage-2-source-splice-and-incremental-reparse.ja.md)
 - [0003: Analysis-neutral Field Navigation](0003-analysis-neutral-field-navigation.ja.md)
 - [0004: Independent Source Diff Is Inferred Correspondence](0004-independent-source-diff-is-inferred.ja.md)
+- [0005: Stage 3 Minimum Operation Set: Delete and Relative Insertion](0005-stage-3-minimum-operation-set.ja.md)
 
 今後のADR候補:
 
