@@ -52,42 +52,9 @@ releaseごとに次を明示する。
 
 bindingの外形はruntime制約により異なってよいが、同じcore operationの意味論は一致させる。
 
-## Branch Policy
+## Branch Policy / Tag Policy
 
-```mermaid
-flowchart LR
-  Main["main<br/>integration / releasable"]
-  Feature["feature/*"]
-  Release["release/&lt;version&gt;<br/>when needed"]
-  Hotfix["hotfix/*"]
-  Tag["vX.Y.Z"]
-
-  Main --> Feature --> Main
-  Main --> Release --> Main
-  Main --> Hotfix --> Main
-  Main --> Tag
-```
-
-- `main`は統合branchであり、常にbuild / test可能な状態を保つ
-- `main`のHEADが常に最新release tagと一致する必要はない
-- feature branchは一つの明確なscopeを持ち、merge後に閉じる
-- release準備を複数commitで行う場合のみ`release/<version>`を使う
-- hotfixも通常のreview / verificationを通して`main`へ戻す
-- publish対象commitは`main`に存在し、そのcommitへrelease tagを付ける
-
-## Tag Policy
-
-tagは`vMAJOR.MINOR.PATCH`形式とする。
-
-```text
-v0.2.0
-v0.3.0
-```
-
-- annotated tagを使う
-- tagが指すcommitとpublish artifactのsourceを一致させる
-- PyPI / npm / Cargo metadataのversionとtagを一致させる
-- tagの移動やpublish済みtagの上書きをしない
+branch・merge・tagの規約は `git-workflow` skill（`.claude/skills/git-workflow/`）が定める。release tagのversion metadataは、PyPI / npm / Cargo metadataのversionと一致させる。
 
 ## Publication Invariants
 
