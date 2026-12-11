@@ -4,43 +4,7 @@
 
 ADR は target model の代わりではない。現在有効な意味論と不変条件は `docs/design/*_MODEL.ja.md` に記載し、ADR には「なぜその選択を採用したか」を残す。
 
-## File Naming
-
-```text
-NNNN-short-decision-title.ja.md
-```
-
-- `NNNN` は4桁の連番
-- 一度割り当てた番号は再利用しない
-- superseded になった ADR も削除しない
-
-## Template
-
-```markdown
-# Decision title
-
-Status: Proposed | Accepted | Superseded
-
-## Context
-
-この判断が必要になった背景と制約。
-
-## Decision
-
-採用する選択。
-
-## Consequences
-
-得られる性質、受け入れる制約、migrationへの影響。
-
-## Alternatives
-
-検討した代替案と採用しなかった理由。
-
-## Related Documents
-
-関連するmodel、implementation、test、置き換え先ADR。
-```
+ファイル名の形式・本文の節構成は `design-docs-authoring` skill（`.claude/skills/design-docs-authoring/`）が定める。
 
 ## Decision Index
 
