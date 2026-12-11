@@ -6,24 +6,7 @@
 
 Astars の目的・利用者・優先順位は [../strategy/STRATEGY.ja.md](../strategy/STRATEGY.ja.md)、実装と実証の段階は [../strategy/ROADMAP.ja.md](../strategy/ROADMAP.ja.md)、具体的な workflow は [../strategy/USE_CASES.ja.md](../strategy/USE_CASES.ja.md) を参照する。
 
-## 文書の分割方針
-
-design 文書は、実装時に発生した作業単位ではなく、Astars が所有する design model ごとに分割する。
-
-```text
-Strategy
-  -> Program Model
-      -> Source Model
-      -> Operation Model
-      -> Provenance Model
-  -> Architecture
-      -> crates / modules / bindings
-```
-
-- model 文書は、実装方式が変わっても維持すべき概念、意味論、不変条件を扱う
-- architecture 文書は、各 model を crate / module / binding へどう配置するかを扱う
-- ADR は、ある選択を採用した理由、代替案、結果を扱う
-- action item や release 文書は、現在の進捗や作業順を扱う
+新しい内容をどこへ書くか、どの節構成にするかは `design-docs-authoring` skill（`.claude/skills/design-docs-authoring/`）を参照する。
 
 ## 読む順序
 
@@ -117,67 +100,7 @@ program state、operation、node の派生関係を定義する。
 
 ### `decisions/`
 
-Architecture Decision Record(ADR)を置く。
-
-ADR は次の形式を基本とする。
-
-```markdown
-# Decision title
-
-Status: Proposed | Accepted | Superseded
-
-## Context
-## Decision
-## Consequences
-## Alternatives
-## Related Documents
-```
-
-model 文書には現在有効な規約を書く。なぜその規約を選んだか、どの案を退けたかは ADR に残す。
-
-## 記載先の判断基準
-
-| 内容 | 記載先 |
-|---|---|
-| なぜ Astars を作るか | `strategy/STRATEGY.ja.md` |
-| 誰のどの workflow を改善するか | `strategy/USE_CASES.ja.md` |
-| どの順序で実装・実証するか | `strategy/ROADMAP.ja.md` |
-| program state / node / incomplete state の意味 | `PROGRAM_MODEL.ja.md` |
-| source / span / encoding / projection の意味 | `SOURCE_MODEL.ja.md` |
-| operation の意味と適用規約 | `OPERATION_MODEL.ja.md` |
-| state / node / operation の派生関係 | `PROVENANCE_MODEL.ja.md` |
-| model をどの module が所有するか | `ARCHITECTURE.ja.md` |
-| 特定の設計選択とその理由 | `decisions/` |
-| 現在の実装状況、次の短期作業 | `ACTION_ITEMS.ja.md` |
-| version / publish 単位の計画 | `release/` |
-
-## Target Design と Current Implementation
-
-design 文書では、最終的に必要な model と、現在実装済みの範囲を混同しない。
-
-各 model 文書は、必要に応じて次の節を持つ。
-
-1. **Target Model**: 最終的に満たす意味論と不変条件
-2. **Current Stage**: 現行実装が満たす範囲
-3. **Known Gaps**: target との差
-4. **Open Questions**: 未決定事項
-
-未実装であることは target design から削除する理由にはしない。一方、将来必要かもしれないというだけの機能を target として確定しない。
-
-## 用語の規約
-
-戦略再構成中は、次の用語を区別する。
-
-- **source**: bytes / text としてのソースコード表現
-- **syntax structure**: parser が source から生成した構文構造
-- **program structure**: Astars が所有し、操作・分析に利用する構造の総称
-- **Program State**: source、structure、diagnostics、provenance を含む概念上の状態
-- **operation**: Program State または program structure に適用する編集操作
-- **variant**: origin state から operation によって派生した Program State
-- **incomplete state**: 構造的編集等により構文・コンパイル上不完全になった Program State
-- **lineage**: state / operation / node の派生関係
-
-`AST` は文脈によって raw parser tree、normalized tree、編集可能 graph を指し得るため、model が確定するまでは単独で曖昧に使わない。必要に応じて `tree-sitter CST`、`normalized AST`、`program graph` のように対象を明示する。
+Architecture Decision Record(ADR)を置く。ファイル名・節構成は `design-docs-authoring` skill が定める形式に従う。model 文書には現在有効な規約を書き、なぜその規約を選んだか、どの案を退けたかは ADR に残す。
 
 ## 将来必要になった時点で追加する文書
 
