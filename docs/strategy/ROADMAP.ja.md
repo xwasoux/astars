@@ -13,33 +13,7 @@
 
 ## 進め方の原則
 
-### Top-Down / Bottom-Up の両面から進める
-
-各 stage では、[USE_CASES.ja.md](USE_CASES.ja.md) の具体的 workflow から導く top-down requirement と、[design文書群](../design/)の model・invariant・局所的検証から導く bottom-up requirement を対応づける。一方だけを満たして stage 完了とはしない。
-
-Evidence Gate では、利用者から観測できる workflow が成立した証拠と、それを支える model / implementation の性質が検証された証拠を区別して確認する。詳細な原則は [STRATEGY.ja.md](STRATEGY.ja.md) の「Top-Down and Bottom-Up Requirements」に従う。
-
-### Model を介して要求・実装・testを接続する
-
-設計上の重要な state、relation、operation、invariant、failure、state transition は、実装へ直接埋め込む前に必要な粒度でmodel化する。形式的検査、反例探索、model-based test、property-based test等のうち、stageと対象に合う手段を選ぶ。
-
-modelを作ること自体を成果にせず、modelから設計判断とtest obligationを導き、実装がmodelへ適合することと、reference workflowが要求を満たすことの両方を確認する。具体的な手法・toolは対象ごとに選び、戦略文書では固定しない。
-
-### Capability より Workflow
-
-「API を実装した」だけでは stage 完了としない。primary use case の一連の流れで使え、次の設計判断に必要な観測が得られたことを完了条件とする。
-
-### 最終像を固定し、実装方式は段階的に決める
-
-最終像は graph-native transformation と variant lineage である。一方、Extended AST、placeholder node、operation overlay、printer 等の具体方式は、必要になる前に固定しない。
-
-### 現在の実装を土台として使う
-
-現在の structure-addressed text edit を捨てて最終像を作り直すのではない。parse、source mapping、node addressing、re-parse、diagnostics を後続 stage の execution substrate として育てる。
-
-### Consumer のない interface を増やさない
-
-CLI、selector DSL、service、追加 binding、追加言語は、primary / secondary workflow が要求した時点で検討する。
+各 stage は、`requirement-driven-development` skill（`.claude/skills/requirement-driven-development/`）が定める開発プロセスに従う。Evidence Gate は、[USE_CASES.ja.md](USE_CASES.ja.md) から導く top-down requirement と、[design文書群](../design/)から導く bottom-up requirement の両方が収束したかを判定する地点である。
 
 ## Stage 1: Parse and Source Mapping
 
