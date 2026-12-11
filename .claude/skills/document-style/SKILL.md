@@ -67,6 +67,7 @@ description: Astars の README.md と docs/ 配下の Markdown を書く・直�
 - 「〜することができる」は「〜できる」に、「〜を行う」は動詞一語に置き換える。
 - 前の文で述べたことを、言い方を変えて次の文でも繰り返さない。
 - 「〜と考えられる」「〜のように思われる」のような、根拠を示さない推測表現を重ねない。断定できることは断定する。
+- 一つの規則を否定形と肯定形の両方で書かない。「A にしない」と「B にする」が同じ内容を指す場合、どちらか一方だけを書く。
 
 悪い例（「〜することができる」「〜を行う」が冗長である。1 文目の内容を 2 文目で言い方を変えて繰り返している）:
 
@@ -75,6 +76,14 @@ description: Astars の README.md と docs/ 配下の Markdown を書く・直�
 良い例:
 
 > 　`replace` は node を置換する。
+
+悪い例（「大文字化しない」と「小文字のままにする」が同じ内容の否定形・肯定形で、両方書いている）:
+
+> 　英単語は英語だからという理由で大文字化しない。common noun として使うときは小文字のままにする。
+
+良い例:
+
+> 　英単語の大文字・小文字は、固有の概念・型名かどうかで決める。common noun は小文字のままにする。
 
 ## 論理構造
 
@@ -191,6 +200,15 @@ description: Astars の README.md と docs/ 配下の Markdown を書く・直�
   の見出しの番号）。
 - crate / binding の呼び名はディレクトリ名とする（`crates/astars-core/`、`bindings/python/`、`bindings/node/`）。
 - 同じものは文書全体で同じ語で呼ぶ。言い換えると別物に見える。
+- 英単語の大文字・小文字は、英語であることではなく固有の概念・型名かどうかで決める。common noun（state、operation、structure、node、source、model 等）は小文字のままにし、固有の概念・型名（`Program State`、`NodeId`、`EditResult`、`Operation Result`、`ADR`、`API`、`Stage N` 等）だけ大文字にする。
+
+悪い例（Operation、Structure を common noun として使っているのに大文字化している）:
+
+> 　Replace は Node を対象に Source を編集し、新しい Structure を返す。
+
+良い例:
+
+> 　`replace` は node を対象に source を編集し、新しい structure を返す。固有の概念である `Program State` は、この編集の前後を指す。
 
 ## 構成
 
