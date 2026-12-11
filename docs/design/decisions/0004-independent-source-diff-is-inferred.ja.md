@@ -4,39 +4,39 @@ Status: Accepted
 
 ## Context
 
-`replace`のような既知operationで繋がったstateと、gitの前後revisionのように独立して与えられた二sourceでは、利用できる根拠が異なる。現行`diff_with`はline-based Myers diffを`InputEdit`列へ変換し、tree-sitterのchanged rangeを得ることでadded / removed / unchanged相当を近似している。
+　`replace` のような既知 operation で繋がった state と、git の前後 revision のように独立して与えられた二 source では、利用できる根拠が異なる。現行 `diff_with` は line-based Myers diff を `InputEdit` 列へ変換し、tree-sitter の changed range を得ることで added / removed / unchanged 相当を近似している。
 
-この方法はrename、move、modify、split、mergeのnode correspondenceを推定しない。既知operationのlineageとして扱うと、将来のProvenance Modelで誤った確実性を与える。
+　この方法は rename、move、modify、split、merge の node correspondence を推定しない。既知 operation の lineage として扱うと、将来の Provenance Model で誤った確実性を与える。
 
 ## Decision
 
-- 独立した二stateの比較は、既知operationによるlineageではなくinferred diffとして扱う
-- 現行`diff_with`はStage 2のtextual approximationであり、Provenance Graphの根拠にはしない
-- line diffの各hunkをbyte rangeへ変換し、後方から`InputEdit`を適用して一度re-parseする現行方式を維持する
-- old / new nodeの分類はchanged rangeとのspan overlapに限定する
-- `NodeId`同士の対応、rename / move / modify等を返さない
-- 将来のstructural matchingはevidence、algorithm、confidenceを持つinferred correspondenceとして追加する
+- 独立した二 state の比較は、既知 operation による lineage ではなく inferred diff として扱う
+- 現行 `diff_with` は Stage 2 の textual approximation であり、Provenance Graph の根拠にはしない
+- line diff の各 hunk を byte range へ変換し、後方から `InputEdit` を適用して一度 re-parse する現行方式を維持する
+- old / new node の分類は changed range との span overlap に限定する
+- `NodeId` 同士の対応、rename / move / modify 等を返さない
+- 将来の structural matching は evidence、algorithm、confidence を持つ inferred correspondence として追加する
 
 ## Consequences
 
-- `diff_with`とknown operationが同じ`EditResult`を返す現行APIには意味上の曖昧さが残る
-- `unchanged`はidentityではなく「changed rangeと重ならない」という限定的なqueryである
-- GumTree等を導入しても、推定結果をknown lineageへ昇格させない
-- diff algorithmを差し替えてもProgram State / Operationのidentity contractは変えない
+- `diff_with` と known operation が同じ `EditResult` を返す現行 API には意味上の曖昧さが残る
+- `unchanged` は identity ではなく「changed range と重ならない」という限定的な query である
+- GumTree 等を導入しても、推定結果を known lineage へ昇格させない
+- diff algorithm を差し替えても Program State / Operation の identity contract は変えない
 
 ## Alternatives
 
-### `diff_with`を既知operation列として記録する
+### `diff_with` を既知 operation 列として記録する
 
-text hunkは一つの変換手順にはなるが、実際の編集履歴やnode由来を証明しないため採用しない。
+　text hunk は一つの変換手順にはなるが、実際の編集履歴や node 由来を証明しないため採用しない。
 
-### Added / Removed / Unchanged enumをcoreへ固定する
+### Added / Removed / Unchanged enum を core へ固定する
 
-現行近似だけを最終的なstructural relationに見せてしまうため採用しない。relation vocabularyはProvenance Model側で発展させる。
+　現行近似だけを最終的な structural relation に見せてしまうため採用しない。relation vocabulary は Provenance Model 側で発展させる。
 
-### 直ちにGumTree相当を実装する
+### 直ちに GumTree 相当を実装する
 
-Stage 2の検証範囲を超える。まずknown lineageとinferred correspondenceの境界を固定する。
+　Stage 2 の検証範囲を超える。まず known lineage と inferred correspondence の境界を固定する。
 
 ## Related Documents
 
