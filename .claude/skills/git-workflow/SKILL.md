@@ -7,6 +7,11 @@ description: Astars の branch・merge・tag の規約とする。branch を作�
 
 　branch・merge・tag の規約とする。release unit・versioning・compatibility は [docs/release/RELEASE_POLICY.ja.md](../../../docs/release/RELEASE_POLICY.ja.md) が定め、release 作業の具体的な手順は [docs/release/RELEASE_PROCESS.ja.md](../../../docs/release/RELEASE_PROCESS.ja.md) が定める。
 
+## Commit
+
+- commit は、ユーザーからの明示的な指示があるまで作成しない。ファイルの編集自体は指示を待たずに進めてよい。
+- push・他 branch への merge も同様に、ユーザーからの明示的な指示があるまで行わない。
+
 ## Branch
 
 ```mermaid
