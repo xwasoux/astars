@@ -215,52 +215,9 @@ node から source span / source slice へ戻れることを core value とす�
 
 Astars は structure、mapping、operation、lineage を提供する。研究仮説、分析 policy、評価関数は core に埋め込まない。
 
-### Small, Composable, Reliable
+### 開発プロセスと開発スタイル
 
-機能数ではなく、少数の primitive を組み合わせて end-to-end workflow が成立することを優先する。新しい API は、具体的な workflow を止めていることが確認されてから追加する。
-
-### Top-Down and Bottom-Up Requirements
-
-Astars は、要求を一方向からだけ導出しない。実際の利用 workflow から導く **top-down requirement** と、構造・algorithm・実装を一つずつ検証する過程から導く **bottom-up requirement** の両面から開発する。
-
-- **Top-down requirement**: 研究者や LLM tool 作者が何を達成し、どの結果を観測できる必要があるかを、具体的な scenario と利用者から見える outcome として定義する
-- **Bottom-up requirement**: program state、structure、source mapping、operation、provenance 等が満たすべき性質を、局所的に検証可能な capability、constraint、invariant として定義する
-
-top-down requirement は、内部型や実装方式を先に固定するために使わない。bottom-up requirement は、現在の実装上の都合を無条件に戦略上の要求へ昇格させるために使わない。
-
-両者を独立した backlog として進めず、同じ model と roadmap 上で対応づける。ある capability は、内部性質を満たしただけでも、demo が一度動いただけでも完了とはしない。具体的 workflow が成立した証拠と、それを支える model / implementation の性質が検証された証拠の両方をもって完了とする。
-
-- [USE_CASES.ja.md](USE_CASES.ja.md) は top-down requirement の主な根拠を所有する
-- `docs/design/` の各 model 文書は bottom-up requirement と invariant の主な根拠を所有する
-- [ROADMAP.ja.md](ROADMAP.ja.md) の各 Evidence Gate は、両者が収束したかを判定する
-
-両方向から得た要求が衝突する場合は、どちらかを暗黙に優先せず、前提、trade-off、採用判断を明示する。長期的な判断は戦略・design modelへ、具体的な設計判断は ADR へ記録する。
-
-### Formal Methods and Model-Based Development
-
-Astars は、要求、設計、実装、test の間を自然言語上の対応だけに依存させず、形式的または実行可能な model を介して接続する。model-based development を、図を先に描くことや model からcodeを自動生成することだけには限定しない。Astars における model は、state、relation、operation、invariant、failure、state transition の意味論を明示し、実装とtestが適合すべき基準を与える artifact である。
-
-基本的な流れを次とする。
-
-```text
-top-down / bottom-up requirement
-  -> abstract model と検証すべき性質
-  -> 反例探索・形式的検査・実行可能な model による検証
-  -> design decision / ADR
-  -> implementation
-  -> model-based test / property-based test / conformance test
-  -> reference workflow による要求の検証
-```
-
-形式手法は、Astars が責任を持つ program state、structure mapping、operation、provenance、incomplete state 等へ段階的に適用する。tree-sitter 自体、対象言語仕様全体、LLM の判断、downstream の評価関数まで Astars が証明することは目標にしない。外部 component は契約を持つ environment として扱い、Astars との境界で適合性を検証する。
-
-最初から最終 model 全体を形式化しない。各 stage で設計上の不確実性や破壊時の影響が大きい最小範囲を選び、有限 model checking、property-based testing、reference implementation との比較等を使い分ける。形式検証、有限範囲での反例不在、test成功はそれぞれ保証の強さが異なるため、得られた evidence の範囲を過大に主張しない。
-
-model は補助文書ではなく、要求と実装を結ぶ保守対象とする。public semantics を変更する場合は、該当するmodel、invariant、test、reference workflowを同じ変更単位で見直す。
-
-### Staged Evolution
-
-最終像を graph-native transformation に置きつつ、そこへ一度に飛ばない。各 stage を独立して利用・検証可能にし、次段階の設計を実例から導く。
+Small/Composable/Reliable、Top-Down and Bottom-Up Requirements、Formal Methods and Model-Based Development、Staged Evolution の各原則は `requirement-driven-development` skill（`.claude/skills/requirement-driven-development/`）が定める。
 
 ### Python Reference Path, Language-Extensible Core
 
