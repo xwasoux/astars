@@ -6,7 +6,7 @@ Status: Accepted
 
 　Astars は、operation を適用した結果の `NodeId` を、coding agent や LLM tool が後続の操作の target として保持し続けることを前提にする。しかし現行 `NodeId(u32)` は、一つの `SyntaxTree` 内の arena index でしかない。例えば、`replace` 適用後に生成された新しい `SyntaxTree` に対して、適用前の `SyntaxTree` から得た `NodeId` を使うと、意図した node ではなく別の node、または存在しない node を指してしまう。同じ数値でも別 tree では別 node を指し得るため、cross-state identity には使えない。
 
-　それまでは、invalid / foreign `NodeId` を panic させ、binding で例外化する方針を採っていた。しかし core で起きた panic を binding が常に安全に回収できるとは限らず、外部入力を受ける public API の契約としても弱い。operation replay や LLM tool input を扱う段階では、誤った state への target 適用を通常の validation failure として表現する必要がある。
+　operation replay や LLM tool input を扱う段階では、誤った state への target 適用を通常の validation failure として表現する必要がある。それまでは、invalid / foreign `NodeId` を panic させ、binding で例外化する方針を採っていたが、core で起きた panic を binding が常に安全に回収できるとは限らず、外部入力を受ける public API の契約としても弱い。
 
 ## Decision
 
