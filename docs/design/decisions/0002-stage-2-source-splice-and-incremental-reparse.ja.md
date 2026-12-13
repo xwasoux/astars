@@ -44,7 +44,7 @@ flowchart TD
 
 ## Related Documents
 
-- [../SOURCE_MODEL.ja.md](../SOURCE_MODEL.ja.md)
-- [../OPERATION_MODEL.ja.md](../OPERATION_MODEL.ja.md)
-- [../ARCHITECTURE.ja.md](../ARCHITECTURE.ja.md)
-- [../../strategy/ROADMAP.ja.md](../../strategy/ROADMAP.ja.md)
+- [ソースと座標](../../DESIGN.ja.md#ソースと座標)
+- [編集操作](../../DESIGN.ja.md#編集操作)
+- [実装の責務](../../DESIGN.ja.md#実装の責務)
+- [戦略](../../STRATEGY.ja.md)

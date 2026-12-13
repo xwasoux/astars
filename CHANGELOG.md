@@ -37,7 +37,7 @@ its Python (`bindings/python`, module `_astars`) and Node.js
 ### Known Limitations
 
 - Lineage tracking across edits and composite structure selectors are not
-  included; see `PROVENANCE_MODEL.ja.md` and `OPERATION_MODEL.ja.md`.
+  included. See [Design](docs/DESIGN.ja.md).
 - Independent-source diff and structural node matching are not included.
 - No downstream `astars-*` package exists yet.
 

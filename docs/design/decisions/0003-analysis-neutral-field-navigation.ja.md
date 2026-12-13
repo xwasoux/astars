@@ -37,6 +37,6 @@ Status: Accepted
 
 ## Related Documents
 
-- [../PROGRAM_MODEL.ja.md](../PROGRAM_MODEL.ja.md)
-- [../ARCHITECTURE.ja.md](../ARCHITECTURE.ja.md)
-- [../../strategy/USE_CASES.ja.md](../../strategy/USE_CASES.ja.md)
+- [プログラム状態](../../DESIGN.ja.md#プログラム状態)
+- [実装の責務](../../DESIGN.ja.md#実装の責務)
+- [戦略](../../STRATEGY.ja.md)

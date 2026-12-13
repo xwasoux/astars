@@ -196,7 +196,7 @@ description: Astars の README.md と docs/ 配下の Markdown を書く・直�
   ATT エラーは `ATT 0x0F Insufficient Encryption` のようにコードと名前を併記する。
 - ファイル名・モジュール名・クラス名・コマンド・設定キーは必ずバッククォートで囲む
   （`bleak_transport.py`、`OtaSession.run`、`ruff check .`）。
-- 開発ステップは「Stage N」で呼ぶ（[docs/strategy/ROADMAP.ja.md](../../../docs/strategy/ROADMAP.ja.md)
+- 開発ステップは「Stage N」で呼ぶ（[docs/STRATEGY.ja.md](../../../docs/STRATEGY.ja.md)
   の見出しの番号）。
 - crate / binding の呼び名はディレクトリ名とする（`crates/astars-core/`、`bindings/python/`、`bindings/node/`）。
 - 同じものは文書全体で同じ語で呼ぶ。言い換えると別物に見える。
@@ -220,7 +220,7 @@ description: Astars の README.md と docs/ 配下の Markdown を書く・直�
   太字にしてよい。拾い読みで項目を見分けやすくするためである。
 - コードブロックには言語を付ける（`sh`、`yaml`）。ディレクトリツリーは言語なし。
 - 文書間リンクは相対パスの Markdown リンク。リンク文字列はリポジトリルートからのパスにする
-  （例: `docs/` 内からは `[docs/design/ARCHITECTURE.ja.md](design/ARCHITECTURE.ja.md)`）。
+  （例: `docs/` 内からは `[docs/DESIGN.ja.md](DESIGN.ja.md)`）。
 
 ### 改行
 
@@ -255,22 +255,15 @@ description: Astars の README.md と docs/ 配下の Markdown を書く・直�
 | --- | --- | --- |
 | `README.md` | 概要、`docs/` への索引、Why Astars | 設計の根拠、進捗 |
 | `docs/README.md` | `docs/` 配下の文書構成の索引 | 各文書の内容そのもの |
-| `docs/ACTION_ITEMS.ja.md` | 直近の作業順、Current Baseline、Capability Status | 設計の根拠（`design/` へ）、戦略判断（`strategy/` へ） |
-| `docs/strategy/STRATEGY.ja.md` | 上位方針、独自性、ecosystem、trade-off | 個別の設計判断、進捗 |
-| `docs/strategy/USE_CASES.ja.md` | top-down requirement、research / practical use case の詳細 | 実装方法、設計の根拠 |
-| `docs/strategy/ROADMAP.ja.md` | 導入ストーリー | 設計の根拠 |
-| `docs/design/README.md` | design 文書の分割方針、読む順序、記載先の索引 | 各 model の内容そのもの |
-| `docs/design/PROGRAM_MODEL.ja.md` | Program State、structure layer、node identity、incomplete state | source 座標、operation の意味論 |
-| `docs/design/SOURCE_MODEL.ja.md` | source representation、座標、structure との mapping、projection | operation の意味論 |
-| `docs/design/OPERATION_MODEL.ja.md` | structural operation の意味論、適用、replay、composition | lineage |
-| `docs/design/PROVENANCE_MODEL.ja.md` | state / operation / node の lineage | operation の意味論そのもの |
-| `docs/design/ARCHITECTURE.ja.md` | 各 model の layer / crate / binding への配置、current / target gap | 経緯、進捗 |
-| `docs/design/decisions/NNNN-*.ja.md` | 確定した判断と根拠、却下した案（ADR 1 件 1 ファイル） | 進捗、次の作業 |
+| `docs/STRATEGY.ja.md` | 対象利用者、利用要求、Stage の順序と完了条件 | 実装契約と進捗 |
+| `docs/DESIGN.ja.md` | 現行 API、設計契約、各層の責務 | 個別提案の採否と進捗 |
+| `docs/DEVELOPMENT.ja.md` | 開発プロセス、現在地、検証の期待と実測 | 設計上の判断理由 |
+| `docs/design/decisions/NNNN-*.ja.md` | 個別の提案、採否、判断理由（ADR 1 件 1 ファイル） | 進捗、次の作業 |
 | `docs/release/RELEASE_POLICY.ja.md` | release unit、versioning、compatibility、tag の規約 | 次 release の scope |
 | `docs/release/RELEASE_PROCESS.ja.md` | build、検証、tag、publish の反復手順 | release 対象の scope 判断 |
 | `docs/release/NEXT_RELEASE.ja.md` | 次の 1 release の scope、non-goal、evidence gate | release 手順そのもの |
 
-- `docs/ACTION_ITEMS.ja.md` は「直近の作業順」→「Current Baseline」→「Capability Status」の順とする。更新したら冒頭の日付を見直し、完了した項目を消す。
+- 作業順と検証結果は `docs/DEVELOPMENT.ja.md` に記録する。
 - `docs/design/decisions/` は ADR 1 件を 1 ファイルにし、`README.md` に採番済みの索引を置く。番号は再利用しない。
 
 ### 図
@@ -285,10 +278,10 @@ description: Astars の README.md と docs/ 配下の Markdown を書く・直�
 
 ## 実装に追従させるとき
 
-1. 変更したコードに対応する文書を上の表から特定する（layer / crate 構成なら ARCHITECTURE、
-   operation の意味論なら OPERATION_MODEL、進捗なら ACTION_ITEMS）。
+1. 変更したコードに対応する文書を上の表から特定する（layer / crate 構成なら設計の「実装の責務」、
+   operation の意味論なら設計の「編集操作」、進捗なら `docs/DEVELOPMENT.ja.md`）。
 2. 件数・ファイル名・関数名を実物で確認してから書く。
-3. `ACTION_ITEMS.ja.md` の冒頭の日付を更新し、完了した項目を消す。
+3. 実証状況が変わったときは `docs/DEVELOPMENT.ja.md` の現在地と結果を更新する。
 4. 文書だけの変更は `docs: 概要` のコミットにする（既存の履歴に合わせる）。
 
 ## 書き終えたら

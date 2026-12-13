@@ -6,7 +6,7 @@ Status: Accepted
 
 　Astars の Provenance Model は、state 間の派生関係を記録し、consumer がその派生の確からしさを区別できることを前提にする。`replace` のような既知 operation で繋がった state と、git の前後 revision のように独立して与えられた二 source では、利用できる根拠が異なる。現行 `diff_with` は line-based Myers diff を `InputEdit` 列へ変換し、tree-sitter の changed range を得ることで added / removed / unchanged 相当を近似している。
 
-　この方法は rename、move、modify、split、merge の node correspondence を推定しない。既知 operation の lineage として扱うと、将来の [Provenance Model](../PROVENANCE_MODEL.ja.md) で誤った確実性を与える。
+　この方法は rename、move、modify、split、merge の node correspondence を推定しない。既知 operation の lineage として扱うと、将来の [Provenance Model](../../DESIGN.ja.md#派生と対応関係) で誤った確実性を与える。
 
 ## Decision
 
@@ -38,7 +38,7 @@ Status: Accepted
 
 ## Related Documents
 
-- [../OPERATION_MODEL.ja.md](../OPERATION_MODEL.ja.md)
-- [../PROVENANCE_MODEL.ja.md](../PROVENANCE_MODEL.ja.md)
-- [../SOURCE_MODEL.ja.md](../SOURCE_MODEL.ja.md)
-- [../../strategy/ROADMAP.ja.md](../../strategy/ROADMAP.ja.md)
+- [編集操作](../../DESIGN.ja.md#編集操作)
+- [派生と対応関係](../../DESIGN.ja.md#派生と対応関係)
+- [ソースと座標](../../DESIGN.ja.md#ソースと座標)
+- [戦略](../../STRATEGY.ja.md)

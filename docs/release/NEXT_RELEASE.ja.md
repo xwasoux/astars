@@ -10,9 +10,8 @@ Baseline: `v0.2.0`（tag: 2026-10-23、registry publication 完了: 2026-11-01�
 
 - [RELEASE_POLICY.ja.md](RELEASE_POLICY.ja.md)
 - [RELEASE_PROCESS.ja.md](RELEASE_PROCESS.ja.md)
-- [../strategy/ROADMAP.ja.md](../strategy/ROADMAP.ja.md)
-- [../design/OPERATION_MODEL.ja.md](../design/OPERATION_MODEL.ja.md)
-- [../design/PROVENANCE_MODEL.ja.md](../design/PROVENANCE_MODEL.ja.md)
+- [戦略](../STRATEGY.ja.md)
+- [設計](../DESIGN.ja.md)
 - [../design/decisions/0003-analysis-neutral-field-navigation.ja.md](../design/decisions/0003-analysis-neutral-field-navigation.ja.md)
 - [../design/decisions/0004-independent-source-diff-is-inferred.ja.md](../design/decisions/0004-independent-source-diff-is-inferred.ja.md)
 
@@ -70,10 +69,7 @@ stateDiagram-v2
 
 ### Documentation Contract
 
-- Program / Source / Operation / Provenance Model
-- ADR 0003 / 0004
-- known lineageとinferred correspondenceの区別
-- 現行 APIとtarget modelのgap
+- [設計](../DESIGN.ja.md) の現行 API の説明と ADR 0003 / 0004 を、公開範囲と照合する
 
 ## Non-Goals
 
@@ -127,7 +123,7 @@ stateDiagram-v2
 
 - independent diff APIをStage 2 approximationとして今 releaseするか
 - `EditResult`をknown editとinferred diffで共有したまま公開するか
-- `v0.3.0`後にStage 3のOperation Modelへ進むか、先にreference workflowを実証するか
+- `v0.3.0`後にStage 3のOperation Modelへ進むか、先に残る reference workflow を実証するか
 
 ## Release Checklist
 

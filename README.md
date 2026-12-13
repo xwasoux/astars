@@ -63,31 +63,24 @@ source-aware な edit primitive を提供する。Astars は、それ単体で�
   review・pruning・LLM 評価のような downstream package が土台にできる、
   parse/query/edit/diagnose の primitive を提供する。
 
-These are the engine's design goals, not all fully proven yet. Field-based
-navigation is available in the current repository, while composite structural
-selectors, stable cross-state node identity, and real downstream packages are
-still open. See
-[`docs/ACTION_ITEMS.ja.md`](docs/ACTION_ITEMS.ja.md)'s "Capability Status"
-section for the exact, current status of each.<br>
-　これらは engine の設計目標であり、すべてが証明済みというわけではない。
-field-based navigation は現在のrepositoryにある一方、複合structural selector、
-stateを跨ぐ安定node identity、実際のdownstream packageはまだ無い。各項目の正確な現状は
-[`docs/ACTION_ITEMS.ja.md`](docs/ACTION_ITEMS.ja.md) の「Capability Status」
-節を参照。
+See the [design contract](docs/DESIGN.ja.md) for the current API and its limits,
+and [development notes](docs/DEVELOPMENT.ja.md) for validation status.<br>
+現行 API と制約は [設計](docs/DESIGN.ja.md)、検証状況は
+[開発](docs/DEVELOPMENT.ja.md)を参照。
 
 ## Project Status / プロジェクトの状態
 
 **Astars's core engine was rewritten in Rust** (`crates/astars-core`), with
 Python and Node.js as binding-based consumers (`bindings/python`, `bindings/node`
-in this repository). See [`docs/strategy/STRATEGY.ja.md`](docs/strategy/STRATEGY.ja.md) for the
-rationale and [`docs/ACTION_ITEMS.ja.md`](docs/ACTION_ITEMS.ja.md) for current
+in this repository). See [`docs/STRATEGY.ja.md`](docs/STRATEGY.ja.md) for the
+rationale and [`docs/DEVELOPMENT.ja.md`](docs/DEVELOPMENT.ja.md) for current
 status.
 
 　**Astars の core engine は Rust で書き直した**(`crates/astars-core`)。
 Python と Node.js はその binding 経由の consumer という位置づけになる(この
 リポジトリの `bindings/python` / `bindings/node`)。方針の経緯は
-[`docs/strategy/STRATEGY.ja.md`](docs/strategy/STRATEGY.ja.md)、現在の状況は
-[`docs/ACTION_ITEMS.ja.md`](docs/ACTION_ITEMS.ja.md) を参照。
+[`docs/STRATEGY.ja.md`](docs/STRATEGY.ja.md)、現在の状況は
+[`docs/DEVELOPMENT.ja.md`](docs/DEVELOPMENT.ja.md) を参照。
 
 The Rust core has reached its v0 scope end-to-end through both bindings, and
 `v0.2.0` is published:
@@ -264,12 +257,12 @@ core engine(`astars-core`)は `Lang`、`ParseResult`、`SyntaxTree`(+ `NodeId`�
   `JsDiagnostic`, `parseStr` / `parseBytes` / `parseFile`
 
 For the architectural boundary and a compact view of the current types, see
-[`docs/design/ARCHITECTURE.ja.md`](docs/design/ARCHITECTURE.ja.md). The binding
+[`docs/DESIGN.ja.md`](docs/DESIGN.ja.md). The binding
 source and generated package documentation remain authoritative for the exact
 method-level API.
 
 　architecture上の境界と現行型の要約は
-[`docs/design/ARCHITECTURE.ja.md`](docs/design/ARCHITECTURE.ja.md)を参照する。
+[`docs/DESIGN.ja.md`](docs/DESIGN.ja.md)を参照する。
 正確なメソッド単位のAPIはbinding sourceと生成されたpackage documentationを正とする。
 
 ## Design Boundary
@@ -395,13 +388,10 @@ The current strategy and architecture notes are maintained in Japanese:
 
 現在の戦略・アーキテクチャに関するドキュメントは日本語で管理している:
 
-- [Current Action Items](docs/ACTION_ITEMS.ja.md)
-- [Strategy](docs/strategy/STRATEGY.ja.md)
-- [Design Documents](docs/design/README.md)
-- [Architecture](docs/design/ARCHITECTURE.ja.md)
-- [Program Model](docs/design/PROGRAM_MODEL.ja.md)
-- [Operation Model](docs/design/OPERATION_MODEL.ja.md)
-- [Provenance Model](docs/design/PROVENANCE_MODEL.ja.md)
+- [Strategy and Roadmap](docs/STRATEGY.ja.md)
+- [Design](docs/DESIGN.ja.md)
+- [Development and Validation](docs/DEVELOPMENT.ja.md)
+- [Decision Records](docs/design/decisions/README.md)
 - [Release Policy](docs/release/RELEASE_POLICY.ja.md)
 - [Release Process](docs/release/RELEASE_PROCESS.ja.md)
 - [Next Release](docs/release/NEXT_RELEASE.ja.md)

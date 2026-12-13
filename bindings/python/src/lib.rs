@@ -1,13 +1,10 @@
 //! PyO3 bindings for `astars-core`.
 //!
 //! This crate is the only place allowed to depend on pyo3 - `astars-core`
-//! itself stays binding-agnostic (see `docs/strategy/STRATEGY.ja.md`). `PyLang`,
+//! itself stays binding-agnostic (see `docs/STRATEGY.ja.md`). `PyLang`,
 //! `PyParseResult`, `PySyntaxTree`, `PyNodeInfo`, `PyEditResult` and
 //! `PyDiagnostic` exist purely to mirror `astars_core` types across the FFI
-//! boundary; see the "bindings/python" class diagram in
-//! `docs/design/ARCHITECTURE.ja.md` for the design this module
-//! implements (the edit primitive is explained in `docs/design/OPERATION_MODEL.ja.md`,
-//! diagnostics behavior in `docs/design/SOURCE_MODEL.ja.md`).
+//! boundary. See `docs/DESIGN.ja.md` for the binding and edit contracts.
 //!
 //! Python side: `import _astars` (the eventual `import astars` is a separate,
 //! pure-Python package that will wrap this native module - not built yet).
@@ -91,7 +88,7 @@ impl PySyntaxTree {
 
     /// All node ids in preorder, collected into one `list[int]` - not a
     /// lazy iterator, so walking a large tree costs one FFI call, not one
-    /// per node (see `docs/design/ARCHITECTURE.ja.md`).
+    /// per node (see `docs/DESIGN.ja.md`).
     fn walk(&self) -> Vec<u32> {
         self.inner.walk().map(NodeId::as_u32).collect()
     }
@@ -142,7 +139,7 @@ impl PySyntaxTree {
 
     /// The whole subtree rooted at `id`, as one `list[PyNodeInfo]` - bulk
     /// export for rendering/serializing a tree without node-by-node FFI
-    /// calls (see `docs/strategy/USE_CASES.ja.md`).
+    /// calls (see `docs/STRATEGY.ja.md`).
     fn dump(&self, id: u32) -> Vec<PyNodeInfo> {
         let mut result = Vec::new();
         let mut stack = vec![NodeId::from_u32(id)];
@@ -170,7 +167,7 @@ impl PySyntaxTree {
     /// Did `id` (a node in `self`, the tree *before* some `edit`) survive
     /// into `edit.tree` unchanged? `id` must come from `self`, not from
     /// `edit.tree` - `NodeId`s from different trees are not comparable
-    /// (see `docs/design/PROGRAM_MODEL.ja.md`).
+    /// (see `docs/DESIGN.ja.md`).
     fn unchanged_in(&self, id: u32, edit: &PyEditResult) -> bool {
         self.inner.unchanged_in(NodeId::from_u32(id), &edit.inner)
     }
@@ -187,8 +184,7 @@ impl PySyntaxTree {
 
     /// Parser-recovery diagnostics for this tree (`ERROR` / `MISSING` nodes
     /// tree-sitter produced while parsing), in preorder. See
-    /// `docs/design/SOURCE_MODEL.ja.md` ("Diagnostics は tree-sitter の
-    /// ERROR/MISSING node から直接読む").
+    /// `docs/DESIGN.ja.md` ("不完全な状態").
     fn diagnostics(&self) -> Vec<PyDiagnostic> {
         self.inner
             .diagnostics()

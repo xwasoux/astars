@@ -6,7 +6,7 @@
 
 - [RELEASE_PROCESS.ja.md](RELEASE_PROCESS.ja.md)
 - [NEXT_RELEASE.ja.md](NEXT_RELEASE.ja.md)
-- [../strategy/ROADMAP.ja.md](../strategy/ROADMAP.ja.md)
+- [戦略](../STRATEGY.ja.md)
 - [../../CHANGELOG.md](../../CHANGELOG.md)
 
 ## この文書について

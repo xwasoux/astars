@@ -1,7 +1,7 @@
 //! Parser-recovery diagnostics: tree-sitter's `ERROR` / `MISSING` nodes,
 //! normalized into a parser-agnostic shape. Ports the behavior documented in
-//! `docs/design/SOURCE_MODEL.ja.md` ("Diagnostics は tree-sitter の ERROR/MISSING
-//! node から直接読む") from the Python prototype's `Diagnostic` / `_diagnostics_from_tree`.
+//! `docs/DESIGN.ja.md` ("不完全な状態") from the Python prototype's
+//! `Diagnostic` / `_diagnostics_from_tree`.
 
 use crate::syntax::ByteSpan;
 

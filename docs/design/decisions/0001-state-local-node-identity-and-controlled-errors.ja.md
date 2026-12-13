@@ -12,8 +12,8 @@ Status: Accepted
 
 　`NodeId` の identity を state 内 local に限定し、不正な使用は panic ではなく制御された error として扱う。
 
-- `NodeId` の identity scope は、一つの [Program State](../PROGRAM_MODEL.ja.md) 内の一つの structure とする
-- cross-state relation には `NodeId` の数値比較ではなく [Provenance Model](../PROVENANCE_MODEL.ja.md) の correspondence を使う
+- `NodeId` の identity scope は、一つの [Program State](../../DESIGN.ja.md#プログラム状態) 内の一つの structure とする
+- cross-state relation には `NodeId` の数値比較ではなく [Provenance Model](../../DESIGN.ja.md#派生と対応関係) の correspondence を使う
 - public API は invalid / foreign / stale / out-of-range `NodeId` を panic ではなく制御された error として返す
 - binding は core error を各 runtime の exception / error value へ変換する
 - `node_at` は half-open span に従い、EOF では `None` を返す
@@ -41,7 +41,7 @@ Status: Accepted
 
 ## Related Documents
 
-- [../PROGRAM_MODEL.ja.md](../PROGRAM_MODEL.ja.md)
-- [../SOURCE_MODEL.ja.md](../SOURCE_MODEL.ja.md)
-- [../OPERATION_MODEL.ja.md](../OPERATION_MODEL.ja.md)
-- [../PROVENANCE_MODEL.ja.md](../PROVENANCE_MODEL.ja.md)
+- [プログラム状態](../../DESIGN.ja.md#プログラム状態)
+- [ソースと座標](../../DESIGN.ja.md#ソースと座標)
+- [編集操作](../../DESIGN.ja.md#編集操作)
+- [派生と対応関係](../../DESIGN.ja.md#派生と対応関係)
