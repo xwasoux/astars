@@ -11,13 +11,13 @@
 
 ## この文書について
 
-この文書は、Astars が program をどのような state / structure として扱うかを定義する。sourceのencodingや座標は`SOURCE_MODEL`、operationの意味論は`OPERATION_MODEL`、state間の派生関係は`PROVENANCE_MODEL`で扱う。
+　この文書は、Astars が program をどのような state / structure として扱うかを定義する。sourceのencodingや座標は`SOURCE_MODEL`、operationの意味論は`OPERATION_MODEL`、state間の派生関係は`PROVENANCE_MODEL`で扱う。
 
-具体的なRust型やbinding APIを先に固定することが目的ではない。現在の`SyntaxTree`、将来のnormalized AST、編集可能なprogram graphを評価するための共通概念と不変条件を定める。
+　具体的なRust型やbinding APIを先に固定することが目的ではない。現在の`SyntaxTree`、将来のnormalized AST、編集可能なprogram graphを評価するための共通概念と不変条件を定める。
 
 ## Goals
 
-Program Modelは次を可能にする。
+　Program Modelは次を可能にする。
 
 - parser固有objectを公開せずにprogram structureを観測する
 - nodeとsource representationを対応づける
@@ -29,7 +29,7 @@ Program Modelは次を可能にする。
 
 ## Non-Goals
 
-Program Modelは次を保証しない。
+　Program Modelは次を保証しない。
 
 - 型・symbol・data-flow等の完全なsemantic model
 - programのコンパイル成功や実行時の正しさ
@@ -41,9 +41,9 @@ Program Modelは次を保証しない。
 
 ### Program State
 
-Program Stateは、ある時点のprogramをAstarsが観測・操作するための概念上のsnapshotである。
+　Program Stateは、ある時点のprogramをAstarsが観測・操作するための概念上のsnapshotである。
 
-Program Stateは少なくとも次の側面を持つ。
+　Program Stateは少なくとも次の側面を持つ。
 
 ```text
 Program State
@@ -55,18 +55,18 @@ Program State
   └─ Provenance Reference
 ```
 
-すべてのstateが、すべての側面を完全に持つとは限らない。
+　すべてのstateが、すべての側面を完全に持つとは限らない。
 
 - parserから得た通常stateはsourceとsyntax structureを持つ
 - graph-native edit途中のstateはsourceへ完全投影できない可能性がある
 - sourceだけを外部から受け取った時点ではstructureがまだ構築されていない
 - provenanceを持たない独立sourceも入力できる
 
-公開APIで単一の`ProgramState`型にするか、複数型に分けるかは未決定とする。
+　公開APIで単一の`ProgramState`型にするか、複数型に分けるかは未決定とする。
 
 ### State Snapshot
 
-Program Stateは概念上immutableなsnapshotとして扱う。operation適用は既存stateを破壊せず、新しいstateを生成する。
+　Program Stateは概念上immutableなsnapshotとして扱う。operation適用は既存stateを破壊せず、新しいstateを生成する。
 
 ```mermaid
 graph TD;
@@ -76,28 +76,28 @@ graph TD;
    B([State B])
 ```
 
-この性質により、次を可能にする。
+　この性質により、次を可能にする。
 
 - 同じoriginから独立したvariantを生成する
 - sequential editの各途中状態を保持する
 - before / afterを同時に比較する
 - operationのreplayと再現性を検証する
 
-内部実装でcopy-on-write、persistent data structure、mutable builderを使うことは妨げない。外部から観測されるstate identityを、暗黙のin-place mutationで変化させないことが要件である。
+　内部実装でcopy-on-write、persistent data structure、mutable builderを使用することは妨げない。外部から観測されるstate identityを、暗黙のin-place mutationで変化させないことが要件である。
 
 ### Language
 
-各Program Stateは、そのstructureとsourceを解釈する対象言語を明示する。
+　各Program Stateは、そのstructureとsourceを解釈する対象言語を明示する。
 
-Languageはparser実装そのものではない。例えば`Python`という言語指定と、tree-sitter-pythonというparser adapterは別概念である。
+　Languageはparser実装そのものではない。例えば`Python`という言語指定と、tree-sitter-pythonというparser adapterは別概念である。
 
 ## Structural Representation
 
-Astarsでは、異なる目的を持つstructure layerを区別する。
+　Astarsでは、異なる目的を持つstructure layerを区別する。
 
 ### Parser Tree
 
-parserが生成する生の構文木。tree-sitterを使う場合は`tree_sitter::Tree` / `Node`に相当する。
+　parserが生成する生の構文木。tree-sitterを使用する場合は`tree_sitter::Tree` / `Node`に相当する。
 
 - parser固有
 - incremental parseやrecovery情報を持つ
@@ -105,7 +105,7 @@ parserが生成する生の構文木。tree-sitterを使う場合は`tree_sitter
 
 ### Syntax Structure
 
-parser treeをAstars-ownedなnode arena / graphへ写した構造。
+　parser treeをAstars-ownedなnode arena / graphへ写した構造。
 
 - node kind
 - field name
@@ -113,32 +113,32 @@ parser treeをAstars-ownedなnode arena / graphへ写した構造。
 - source span
 - parser originとの内部対応
 
-現在のRust実装の`SyntaxTree`はこのlayerに相当し、tree-sitter CSTをほぼ1:1で写している。
+　現在のRust実装の`SyntaxTree`はこのlayerに相当し、tree-sitter CSTをほぼ1:1で写している。
 
 ### Normalized Program Structure
 
-分析・operationで使いやすいよう、parser固有の細部を必要な範囲で正規化した構造。将来候補であり、現時点ではRust coreに実装されていない。
+　分析・operationで使いやすいよう、parser固有の細部を必要な範囲で正規化した構造。将来候補であり、現時点ではRust coreに実装されていない。
 
-normalizationの目的は全言語差を消すことではない。複数adapterに共通するoperation contractを定義し、downstreamがparser固有objectへ依存しないための境界を作ることである。
+　normalizationの目的は全言語差を消すことではない。複数adapterに共通するoperation contractを定義し、downstreamがparser固有objectへ依存しないための境界を作ることである。
 
 ### Editable Program Graph
 
-graph-native transformation、incomplete state、削除placeholder、sourceへ未投影のnode等を扱う将来の構造。
+　graph-native transformation、incomplete state、削除placeholder、sourceへ未投影のnode等を扱う将来の構造。
 
-次の実装方式を現時点では確定しない。
+　次の実装方式を現時点では確定しない。
 
 - normalized structure自体をeditableにする
 - immutable base treeへoperation overlayを重ねる
 - active nodeとtombstoneを含む別graphを持つ
 - Extended ASTとしてgrammarを拡張する
 
-どの方式でも、この文書のidentity・validity・mappingの規約を満たす必要がある。
+　どの方式でも、この文書のidentity・validity・mappingの規約を満たす必要がある。
 
 ## Node Model
 
 ### Node
 
-Nodeは、あるProgram State内のprogram structure要素である。
+　Nodeは、あるProgram State内のprogram structure要素である。
 
 nodeが持ち得る情報:
 
@@ -150,11 +150,11 @@ nodeが持ち得る情報:
 - active / missing / deleted等の状態
 - provenance reference
 
-すべてのlayerで同じnode型を使うことは要求しない。parser tree node、syntax node、normalized node、editable graph nodeは別型になり得る。
+　すべてのlayerで同じnode型を使用することは要求しない。parser tree node、syntax node、normalized node、editable graph nodeは別型になり得る。
 
 ### Node Identity Scope
 
-node identityは、少なくとも次のscopeを区別する。
+　node identityは、少なくとも次のscopeを区別する。
 
 1. **Tree-local identity**
    - 単一のstructure snapshot内でnodeを特定する
@@ -168,26 +168,26 @@ node identityは、少なくとも次のscopeを区別する。
    - variant群をまたいで由来を問い合わせる
    - `PROVENANCE_MODEL`で定義する
 
-現行`NodeId`を別treeへ渡しても意味はない。public APIは、foreign / stale / out-of-range IDをpanicではなく制御されたerrorとして扱う。
+　現行`NodeId`を別treeへ渡しても意味はない。public APIは、foreign / stale / out-of-range IDをpanicではなく制御されたerrorとして扱う。
 
 ### Active and Non-Active Elements
 
-通常のsyntax treeは、現在のsourceに存在するactive nodeを中心に表現する。
+　通常のsyntax treeは、現在のsourceに存在するactive nodeを中心に表現する。
 
-将来のeditable graphでは、次の要素も必要になり得る。
+　将来のeditable graphでは、次の要素も必要になり得る。
 
 - operationによって削除されたnode
 - sourceへ未投影の挿入node
 - 必須要素が欠けていることを示すplaceholder
 - node間の削除されたedge
 
-これらをactive treeへ含めるか、provenance graphへ分離するかは未決定とする。ただし、削除と同時にorigin情報を失う設計は採用しない。
+　これらをactive treeへ含めるか、provenance graphへ分離するかは未決定とする。ただし、削除と同時にorigin情報を失う設計は採用しない。
 
 ## Validity Model
 
 ### Validityは単一の真偽値ではない
 
-Program Stateの「正しさ」を一つの`valid: bool`へ集約しない。少なくとも次を区別する。
+　Program Stateの「正しさ」を一つの`valid: bool`へ集約しない。少なくとも次を区別する。
 
 - source bytesとして保持可能
 - parserがtreeを生成した
@@ -197,17 +197,17 @@ Program Stateの「正しさ」を一つの`valid: bool`へ集約しない。少
 - semantic上妥当
 - downstreamの評価条件を満たす
 
-Astars coreが直接観測できるのは主にsource、parse result、parser diagnostics、operation validationである。compile / semantic / experiment評価は外部factとして関連づけられるが、coreが判定しない。
+　Astars coreが直接観測できるのは主にsource、parse result、parser diagnostics、operation validationである。compile / semantic / experiment評価は外部factとして関連づけられるが、coreが判定しない。
 
 ### Complete State
 
-対象言語の通常構文としてparseでき、Astarsが必要なstructureとsource mappingを構築できるstate。
+　対象言語の通常構文としてparseでき、Astarsが必要なstructureとsource mappingを構築できるstate。
 
-`diagnostics().is_empty()`だけでsemantic validityまで保証しない。
+　`diagnostics().is_empty()`だけでsemantic validityまで保証しない。
 
 ### Recovered State
 
-外部sourceにsyntax error等があり、parser recoveryを通じてstructureを得たstate。
+　外部sourceにsyntax error等があり、parser recoveryを通じてstructureを得たstate。
 
 - sourceは存在する
 - parser recovery node / diagnosticを持つ
@@ -215,18 +215,18 @@ Astars coreが直接観測できるのは主にsource、parse result、parser di
 
 ### Edit-Derived Incomplete State
 
-Astarsが把握するoperationにより、構造要素が欠落・未完成になったstate。
+　Astarsが把握するoperationにより、構造要素が欠落・未完成になったstate。
 
 - origin stateとoperationを知っている
 - parser recovery結果とoperation provenanceを区別して保持する
 - sourceへ投影できる場合と、graph上でのみ表現できる場合がある
 - compile不能でもProgram Stateとして保持できる
 
-このstateがAstarsの最終像における中心的な対象である。
+　このstateがAstarsの最終像における中心的な対象である。
 
 ## Diagnostics and Facts
 
-DiagnosticはProgram Stateについて観測されたfactであり、stateそのものを無効化して破棄する理由ではない。
+　DiagnosticはProgram Stateについて観測されたfactであり、stateそのものを無効化して破棄する理由ではない。
 
 diagnosticの例:
 
@@ -236,11 +236,11 @@ diagnosticの例:
 - source projection failure
 - external compiler result
 
-parser diagnosticとoperation validation errorは発生源が異なるため、将来同じ型へ統合する場合もsource/categoryを識別できるようにする。
+　parser diagnosticとoperation validation errorは発生源が異なるため、将来同じ型へ統合する場合もsource/categoryを識別できるようにする。
 
 ## Mapping Requirements
 
-Program Modelは、利用可能なlayer間でmappingを明示する。
+　Program Modelは、利用可能なlayer間でmappingを明示する。
 
 ```mermaid
 flowchart LR
@@ -254,18 +254,18 @@ flowchart LR
   class Normalized,Variant,StateNode future
 ```
 
-mappingは常に1対1とは限らない。
+　mappingは常に1対1とは限らない。
 
 - 複数のraw nodeが一つのnormalized nodeになる
 - 一つのoperationが複数node / edgeへ影響する
 - deleted nodeは新stateにactive counterpartを持たない
 - inserted nodeはold stateにcounterpartを持たない
 
-covering spanだけでmappingを代表させると情報を失う場合があるため、normalized layer導入時にmany-to-many mappingを再検討する。
+　covering spanだけでmappingを代表させると情報を失う場合があるため、normalized layer導入時にmany-to-many mappingを再検討する。
 
 ## State Invariants
 
-Target Modelは次を満たす。
+　Target Modelは次を満たす。
 
 1. すべてのactive nodeは、所属するstateとstructure layerを一意に特定できる
 2. local node IDは、所属state / treeの外で比較可能なidentityとして扱わない
@@ -291,7 +291,7 @@ graph TD
   Origin -->|"Delete(node y)"| Right
 ```
 
-State BとState Cは別のsnapshotであり、どちらもState Aを変更しない。
+　State BとState Cは別のsnapshotであり、どちらもState Aを変更しない。
 
 ### Sequential Variant
 
@@ -305,7 +305,7 @@ graph LR
   B -->|"Delete(node y)"| C
 ```
 
-State Cのdirect parentはState B、originはState Aである。この関係の厳密な表現は`PROVENANCE_MODEL`で定義する。
+　State Cのdirect parentはState B、originはState Aである。この関係の厳密な表現は`PROVENANCE_MODEL`で定義する。
 
 ### Incomplete State
 
@@ -315,20 +315,20 @@ State A: assignment(left=sum, right=value)
 State B: assignment(left=sum, right=<missing>)
 ```
 
-source projectionが`sum =`を生成する場合でも、State Bは単なる壊れた文字列ではなく、既知operationから派生したstateとして扱う。
+　source projectionが`sum =`を生成する場合でも、State Bは単なる壊れた文字列ではなく、既知operationから派生したstateとして扱う。
 
 ## Current Stage
 
-現在のRust coreは次を実装している。
+　現在のRust coreは次を実装している。
 
 - `SyntaxTree`がsource bytes、tree-sitter tree、languageを保持する
 - tree-sitter CSTを`SyntaxNode` arenaへ1:1で写す
-- `NodeId(u32)`をtree-local indexとして使う
+- `NodeId(u32)`をtree-local indexとして使用する
 - node kind、field、parent、children、spanを保持する
 - parser diagnosticsをtree-sitter recovery nodeから得る
 - `replace` / `diff_with`が新しい`SyntaxTree`を生成する
 
-現在の実装はProgram Stateの一部を`SyntaxTree`と`EditResult`へ分散して表現している。明示的なStateId、operation value、node provenance、variant graphは持たない。
+　現在の実装はProgram Stateの一部を`SyntaxTree`と`EditResult`へ分散して表現している。明示的なStateId、operation value、node provenance、variant graphは持たない。
 
 ## Known Gaps
 

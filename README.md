@@ -15,7 +15,7 @@ apply a minimal source-aware edit primitive. Astars is intended to be a small
 engine that downstream packages can build on, rather than a full analysis product
 by itself.
 
-Astars はソースコードを AST-like な構造に parse し、その構造を inspect・query
+　Astars はソースコードを AST-like な構造に parse し、その構造を inspect・query
 できるようにし、node を元の source span / source text に戻し、最小限の
 source-aware な edit primitive を提供する。Astars は、それ単体で完結した分析
 製品ではなく、downstream package が土台にできる小さな engine であることを
@@ -69,7 +69,7 @@ selectors, stable cross-state node identity, and real downstream packages are
 still open. See
 [`docs/ACTION_ITEMS.ja.md`](docs/ACTION_ITEMS.ja.md)'s "Capability Status"
 section for the exact, current status of each.<br>
-これらは engine の設計目標であり、すべてが証明済みというわけではない。
+　これらは engine の設計目標であり、すべてが証明済みというわけではない。
 field-based navigation は現在のrepositoryにある一方、複合structural selector、
 stateを跨ぐ安定node identity、実際のdownstream packageはまだ無い。各項目の正確な現状は
 [`docs/ACTION_ITEMS.ja.md`](docs/ACTION_ITEMS.ja.md) の「Capability Status」
@@ -83,7 +83,7 @@ in this repository). See [`docs/strategy/STRATEGY.ja.md`](docs/strategy/STRATEGY
 rationale and [`docs/ACTION_ITEMS.ja.md`](docs/ACTION_ITEMS.ja.md) for current
 status.
 
-**Astars の core engine は Rust で書き直した**(`crates/astars-core`)。
+　**Astars の core engine は Rust で書き直した**(`crates/astars-core`)。
 Python と Node.js はその binding 経由の consumer という位置づけになる(この
 リポジトリの `bindings/python` / `bindings/node`)。方針の経緯は
 [`docs/strategy/STRATEGY.ja.md`](docs/strategy/STRATEGY.ja.md)、現在の状況は
@@ -113,7 +113,7 @@ pip install astars-py       # module 名: _astars
 npm install @astars/native
 ```
 
-以前公開していた純粋な Python 実装(PyPI 上の `astars` 0.1.0)は
+　以前公開していた純粋な Python 実装(PyPI 上の `astars` 0.1.0)は
 [`prototype-python/`](prototype-python/) に frozen reference として残しており、
 active development の対象ではない。そちらを使いたい場合は
 [Installing the Previous Release](#installing-the-previous-release--以前のリリースをインストールする)
@@ -165,7 +165,7 @@ The repository's unreleased HEAD additionally contains field navigation via
 `diff_with`. These are candidates for the next release; they do not provide
 cross-state node identity or structural matching.
 
-repositoryの未release HEADには、`child_by_field_name`によるfield navigationと、
+　repositoryの未release HEADには、`child_by_field_name`によるfield navigationと、
 `diff_with`による独立source間のchanged-range近似も含まれる。これらは次回release
 候補であり、stateを跨ぐnode identityやstructural matchingは提供しない。
 
@@ -206,7 +206,7 @@ Both example scripts walk through the full v0 surface (query API, the edit
 primitive, `parse_bytes`/`parse_file`, diagnostics, and `point_at`) against the
 same sample source, so their output lines up one-to-one.
 
-どちらの example script も、同じ sample source に対して v0 の全機能(query
+　どちらの example script も、同じ sample source に対して v0 の全機能(query
 API、edit primitive、`parse_bytes`/`parse_file`、diagnostics、`point_at`)を
 一通りデモしており、出力は1対1で対応している。
 
@@ -268,7 +268,7 @@ For the architectural boundary and a compact view of the current types, see
 source and generated package documentation remain authoritative for the exact
 method-level API.
 
-architecture上の境界と現行型の要約は
+　architecture上の境界と現行型の要約は
 [`docs/design/ARCHITECTURE.ja.md`](docs/design/ARCHITECTURE.ja.md)を参照する。
 正確なメソッド単位のAPIはbinding sourceと生成されたpackage documentationを正とする。
 
@@ -294,7 +294,7 @@ important, or which LLM evaluation policy should be applied. Those decisions
 belong in downstream packages such as `astars-metrics`, `astars-code-review`, or
 `astars-llm-eval`.
 
-Astars は、metric が何を意味するか、code review の指摘が重要かどうか、どの
+　Astars は、metric が何を意味するか、code review の指摘が重要かどうか、どの
 LLM evaluation policy を適用すべきかを決めるべきではない。それらの判断は
 `astars-metrics`、`astars-code-review`、`astars-llm-eval` のような downstream
 package の責務である。
@@ -334,7 +334,7 @@ python -m pytest
 The previous release's public API is covered by
 `prototype-python/tests/test_public_api.py`.
 
-以前のリリースの public API は `prototype-python/tests/test_public_api.py` で
+　以前のリリースの public API は `prototype-python/tests/test_public_api.py` で
 カバーされている。
 
 ## Installing the Previous Release / 以前のリリースをインストールする
@@ -383,7 +383,7 @@ Important public objects in that release: `astars.SourceUnit`,
 is frozen; new development happens in the Rust core and its bindings described
 above.
 
-そのリリースにおける主な公開オブジェクト: `astars.SourceUnit`、
+　そのリリースにおける主な公開オブジェクト: `astars.SourceUnit`、
 `astars.SourceSpan`、`astars.Diagnostic`、`astars.AstarsError`、
 `astars.UnsupportedLanguageError`、`astars.ParserUnavailableError`。この
 リリースは frozen であり、新しい開発は上記の Rust core とその binding 側で

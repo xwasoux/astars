@@ -7,19 +7,19 @@
 - [STRATEGY.ja.md](STRATEGY.ja.md): Astars の目的、中心モデル、境界
 - [USE_CASES.ja.md](USE_CASES.ja.md): 各 stage を検証する具体的 workflow
 - [../ACTION_ITEMS.ja.md](../ACTION_ITEMS.ja.md): 現在の短期作業
-- [../release/NEXT_RELEASE.ja.md](../release/NEXT_RELEASE.ja.md): 次回releaseのscopeとgate
+- [../release/NEXT_RELEASE.ja.md](../release/NEXT_RELEASE.ja.md): 次回 releaseのscopeとgate
 
-この文書は、最終像へ向けて何をどの順番で実装・実証するかを定義する。機能一覧を埋める計画ではない。各 stage は、具体的な workflow が成立した証拠を得てから次へ進む。
+　この文書は、最終像へ向けて何をどの順番で実装・実証するかを定義する。機能一覧を埋める計画ではない。各 stage は、具体的な workflow が成立した証拠を得てから次へ進む。
 
 ## 進め方の原則
 
-各 stage は、`requirement-driven-development` skill（`.claude/skills/requirement-driven-development/`）が定める開発プロセスに従う。Evidence Gate は、[USE_CASES.ja.md](USE_CASES.ja.md) から導く top-down requirement と、[design文書群](../design/)から導く bottom-up requirement の両方が収束したかを判定する地点である。
+　各 stage は、`requirement-driven-development` skill（`.claude/skills/requirement-driven-development/`）が定める開発プロセスに従う。Evidence Gate は、[USE_CASES.ja.md](USE_CASES.ja.md) から導く top-down requirement と、[design 文書群](../design/)から導く bottom-up requirement の両方が収束したかを判定する地点である。
 
 ## Stage 1: Parse and Source Mapping
 
 ### 目的
 
-source を parse し、parser 固有 object に直接依存せず、node と source の対応を観測できるようにする。
+　source を parse し、parser 固有 object に直接依存せず、node と source の対応を観測できるようにする。
 
 ### Capability
 
@@ -32,7 +32,7 @@ source を parse し、parser 固有 object に直接依存せず、node と sou
 
 ### 現在地
 
-Rust core と Python / Node binding に基本 capability を実装済み。ただし、現行 `SyntaxTree` は tree-sitter CST の 1:1 arena 表現であり、normalized AST ではない。
+　Rust core と Python / Node binding に基本 capability を実装済み。ただし、現行 `SyntaxTree` は tree-sitter CST の 1:1 arena 表現であり、normalized AST ではない。
 
 ### Evidence Gate
 
@@ -41,13 +41,13 @@ Rust core と Python / Node binding に基本 capability を実装済み。た�
 - syntax error を diagnostics として観測できる
 - binding が parser-specific object を公開しない
 
-この gate は概ね通過済み。今後の reliability issue は stage 横断で修正する。
+　この gate は概ね通過済み。今後の reliability issue は stage 横断で修正する。
 
 ## Stage 2: Structure-Addressed Source Edit
 
 ### 目的
 
-program structure を編集対象の address として使い、一回の source edit を適用し、結果を再び観測する loop を成立させる。
+　program structure を編集対象の address として使い、一回の source edit を適用し、結果を再び観測する loop を成立させる。
 
 ### Capability
 
@@ -59,20 +59,20 @@ program structure を編集対象の address として使い、一回の source 
 
 ### 現在地
 
-`replace`、`child_by_field_name`、`unchanged_in`、`diff_with` 等を実装済み。これは tree-native edit ではなく、node-addressed text splice である。
+　`replace`、`child_by_field_name`、`unchanged_in`、`diff_with` 等を実装済み。これは tree-native edit ではなく、node-addressed text splice である。
 
-現行の `unchanged` は node identity や構造同一性ではなく byte-range overlap の判定である。最終的な provenance model と混同しない。
+　現行の `unchanged` は node identity や構造同一性ではなく byte-range overlap の判定である。最終的な provenance model と混同しない。
 
 ### Reference Workflow
 
-Python source に対して次を行う小さな research example を作る。
+　Python source に対して次を実行する小さな research example を作る。
 
 1. statement / expression / subtree 候補を列挙する
 2. node 単位の delete / replace variant を生成する
 3. 各結果を再 parse し、source と diagnostics を収集する
 4. valid / incomplete の両結果を捨てずに列挙する
 
-この段階では完全な lineage model を作らず、次 stage に必要な operation data を観測する。
+　この段階では完全な lineage model を作らず、次 stage に必要な operation data を観測する。
 
 ### Evidence Gate
 
@@ -82,13 +82,13 @@ Python source に対して次を行う小さな research example を作る。
 - Python / Node の少なくとも一方の実ランタイムで reference workflow が自動テストされる
 - 不正 NodeId / offset、deep tree、FFI error 等が process abort ではなく制御された結果になる
 
-この gate は一部のみ通過している。現在はここを実証・堅牢化する段階である。
+　この gate は一部のみ通過している。現在はここを実証・堅牢化する段階である。
 
 ## Stage 3: First-Class Structural Edit Operations
 
 ### 目的
 
-編集を `replace()` 呼び出しの副作用ではなく、保存・検証・適用・再生できる値にする。
+　編集を `replace()` 呼び出しの副作用ではなく、保存・検証・適用・再生できる値にする。
 
 ### Capability 候補
 
@@ -100,11 +100,11 @@ Python source に対して次を行う小さな research example を作る。
 - validation result
 - serialization
 
-最小 operation 集合は実証から決める。最初から Insert/Delete/Update/Move の完全な algebra を約束しない。
+　最小 operation 集合は実証から決める。最初から Insert/Delete/Update/Move の完全な algebra を約束しない。
 
 ### Reference Workflow
 
-Stage 2 と同じ variant generation を、operation object の列として記録し、同じ origin に再適用して同一結果を再現する。
+　Stage 2 と同じ variant generation を、operation object の列として記録し、同じ origin に再適用して同一結果を再現する。
 
 ### Evidence Gate
 
@@ -112,13 +112,13 @@ Stage 2 と同じ variant generation を、operation object の列として記�
 - target が存在しない・曖昧・別 state 由来の場合に検出できる
 - operation と結果 state / diagnostics を対応づけられる
 - source patch と structural intent を区別して表現できる
-- research workflow と LLM tool workflow が同じ operation model を使える
+- research workflow と LLM tool workflow が同じ operation model を使用できる
 
 ## Stage 4: Variant and Lineage Model
 
 ### 目的
 
-program state と edit operation の派生関係を graph として保持し、累積 variant と独立 variant を扱う。
+　program state と edit operation の派生関係を graph として保持し、累積 variant と独立 variant を扱う。
 
 ### Capability
 
@@ -132,7 +132,7 @@ program state と edit operation の派生関係を graph として保持し、�
 
 ### Reference Workflow
 
-[USE_CASES.ja.md](USE_CASES.ja.md) の Sequential Pruning と Independent Subtree Variants を実装する。
+　[USE_CASES.ja.md](USE_CASES.ja.md) の Sequential Pruning と Independent Subtree Variants を実装する。
 
 ### Evidence Gate
 
@@ -146,7 +146,7 @@ program state と edit operation の派生関係を graph として保持し、�
 
 ### 目的
 
-program graph 自体に対する操作を行い、valid / incomplete state、subtree transformation、operation composition を共通 model で扱う。
+　program graph 自体に対する操作を行い、valid / incomplete state、subtree transformation、operation composition を共通 model で扱う。
 
 ### Capability 候補
 
@@ -176,7 +176,7 @@ program graph 自体に対する操作を行い、valid / incomplete state、sub
 
 ## Stage 横断の品質要件
 
-次は特定 stage の後回しにしない。
+　次は特定 stage の後回しにしない。
 
 - untrusted source や深い tree で process abort しない
 - public ID / offset / operation input を検証する
@@ -188,9 +188,9 @@ program graph 自体に対する操作を行い、valid / incomplete state、sub
 
 ## Language Expansion
 
-second language は独立した最終 stage ではなく、model の一般性を検証する cross-cutting milestone とする。
+　second language は独立した最終 stage ではなく、model の一般性を検証する cross-cutting milestone とする。
 
-導入時期は、少なくとも Stage 3 の operation model が Python で実証された後とする。早すぎる多言語化は、未検証 abstraction を固定してしまう。一方、Stage 5 完了まで待つと Python 固有設計が固まりすぎるため、Stage 3 または Stage 4 の節目で一言語を選び、次を検証する。
+　導入時期は、少なくとも Stage 3 の operation model が Python で実証された後とする。早すぎる多言語化は、未検証 abstraction を固定してしまう。一方、Stage 5 完了まで待つと Python 固有設計が固まりすぎるため、Stage 3 または Stage 4 の節目で一言語を選び、次を検証する。
 
 - node kind / field abstraction
 - source mapping
@@ -202,19 +202,19 @@ second language は独立した最終 stage ではなく、model の一般性を
 
 ### Python
 
-Primary research workflow の最初の入口とする。
+　Primary research workflow の最初の入口とする。
 
 ### Node
 
-Secondary の LLM agent integration を検証する入口とする。Python と別の core semantics を持たせない。
+　Secondary の LLM agent integration を検証する入口とする。Python と別の core semantics を持たせない。
 
 ### CLI / Shell
 
-現時点では未確定。operation/state serialization が Stage 3 以降で形になり、具体的な agent workflow が shell interface を要求した場合に検討する。
+　現時点では未確定。operation/state serialization が Stage 3 以降で形になり、具体的な agent workflow が shell interface を要求した場合に検討する。
 
 ### Selector DSL
 
-現時点では未確定。実際の target resolution で複合条件と曖昧性処理が繰り返し必要になった場合に設計する。
+　現時点では未確定。実際の target resolution で複合条件と曖昧性処理が繰り返し必要になった場合に設計する。
 
 ## 直近の戦略作業
 

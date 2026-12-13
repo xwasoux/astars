@@ -2,8 +2,8 @@
 
 最終確認日: 2026-11-08
 
-この文書は、作業を再開するときに最初に読むための短期 action item 一覧である。
-背景や設計理由は各計画文書に残し、ここでは「次に何をするか」と完了条件だけを管理する。実装の詳細な経緯は `git log` を参照。
+　この文書は、作業を再開するときに最初に読むための短期 action item 一覧である。
+　背景や設計理由は各計画文書に残し、ここでは「次に何をするか」と完了条件だけを管理する。実装の詳細な経緯は `git log` を参照。
 
 関連文書:
 
@@ -32,11 +32,11 @@
    - [ ] reference workflowから最小Operation dataを抽出する
    - [ ] research workflowとLLM tool workflowで同じOperation Modelを使えるか検証する
 
-順序とstageの完了条件は[ROADMAP.ja.md](strategy/ROADMAP.ja.md)、release固有の判断は[NEXT_RELEASE.ja.md](release/NEXT_RELEASE.ja.md)を正とする。
+　順序とstageの完了条件は[ROADMAP.ja.md](strategy/ROADMAP.ja.md)、release固有の判断は[NEXT_RELEASE.ja.md](release/NEXT_RELEASE.ja.md)を正とする。
 
 ## Current Baseline
 
-Rust core(`crates/astars-core`)+ Python/Node binding(`bindings/python`、`bindings/node`)で、以下を実装・動作確認済み(Python/Node 両方で実機確認)。設計の詳細は[design/ARCHITECTURE.ja.md](design/ARCHITECTURE.ja.md)、編集方式の判断は[ADR 0002](design/decisions/0002-stage-2-source-splice-and-incremental-reparse.ja.md)を参照。
+　Rust core(`crates/astars-core`)+ Python/Node binding(`bindings/python`、`bindings/node`)で、以下を実装し、Python/Node 両方で実機確認済みである。設計の詳細は[design/ARCHITECTURE.ja.md](design/ARCHITECTURE.ja.md)、編集方式の判断は[ADR 0002](design/decisions/0002-stage-2-source-splice-and-incremental-reparse.ja.md)を参照。
 
 - monorepo 構成(`crates/astars-core` + `bindings/python` + `bindings/node`)。クラス図は draw.io から Mermaid に移行済み
 - parse: `parse_str` / `parse_bytes` / `parse_file`(`parse_file` は WHATWG encoding ラベル対応、`encoding_rs` 使用)
@@ -68,14 +68,14 @@ Stage 2の土台はできている。主な未実装はfirst-class Operation、p
 
 ### 2. 複数ランタイムでの再利用性
 
-- [x] Python/Node両bindingが、共有するcore capabilityについてsemantic parityを持つ（runtime制約によるAPI形状の差は許容し、両runtimeで実機確認済み）
-- [x] PyPI / npmへの公開（`astars-py` 0.2.0をPyPIへ、`@astars/native` 0.2.0をnpmへpublish済み。公開履歴は`CHANGELOG.md`と`v0.2.0` tagを参照）
+- [x] Python/Node両bindingが、共有するcore capabilityについてsemantic parityを持つ。runtime制約によるAPI形状の差は許容し、両runtimeで実機確認済みである
+- [x] PyPI / npmへの公開: `astars-py` 0.2.0をPyPIへ、`@astars/native` 0.2.0をnpmへpublish済み。公開履歴は`CHANGELOG.md`と`v0.2.0` tagを参照
 
 ### 3. LLMエージェント向けstructure-addressed editing
 
 - [x] `replace` + `unchanged_in` による「編集して暴走していないか確認する」ワークフローの土台
 - [x] field-based addressing — 強み1と同じ項目。`child_by_field_name`で実装済み
-- [ ] selector DSL(`kind=... AND name=...` のような複合条件を1呼び出しで解決する仕組み。具体的な消費者が出るまで見送り)
+- [ ] selector DSL: `kind=... AND name=...` のような複合条件を1呼び出しで解決する仕組み。具体的な消費者が出るまで見送る
 
 ### 4. ecosystem 中核としての軽量 engine
 
@@ -93,7 +93,7 @@ Stage 2の土台はできている。主な未実装はfirst-class Operation、p
 
 ## Frozen Python Prototype
 
-`prototype-python/`の完了事項は旧Python実装にだけ適用され、現行Rust実装の保証とはみなさない。invalid offsetやforeign nodeを制御されたerrorにする方針は設計上の参照点だが、Rust側ではまだStage 2 Evidence Gateの未完了事項である。過去の作業経緯は`prototype-python/README.md`と`git log`を参照する。
+　`prototype-python/`の完了事項は旧Python実装にだけ適用され、現行Rust実装の保証とはみなさない。invalid offsetやforeign nodeを制御されたerrorにする方針は設計上の参照点だが、Rust側ではまだStage 2 Evidence Gateの未完了事項である。過去の作業経緯は`prototype-python/README.md`と`git log`を参照する。
 
 ## Update Rule
 

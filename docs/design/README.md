@@ -2,15 +2,15 @@
 
 ステータス: 再構成中
 
-このディレクトリは、Astars の戦略を実現するための target design、不変条件、設計判断を管理する。
+　このディレクトリは、Astars の戦略を実現するための target design、不変条件、設計判断を管理する。
 
-Astars の目的・利用者・優先順位は [../strategy/STRATEGY.ja.md](../strategy/STRATEGY.ja.md)、実装と実証の段階は [../strategy/ROADMAP.ja.md](../strategy/ROADMAP.ja.md)、具体的な workflow は [../strategy/USE_CASES.ja.md](../strategy/USE_CASES.ja.md) を参照する。
+　Astars の目的・利用者・優先順位は [../strategy/STRATEGY.ja.md](../strategy/STRATEGY.ja.md)、実装と実証の段階は [../strategy/ROADMAP.ja.md](../strategy/ROADMAP.ja.md)、具体的な workflow は [../strategy/USE_CASES.ja.md](../strategy/USE_CASES.ja.md) を参照する。
 
-新しい内容をどこへ書くか、どの節構成にするかは `design-docs-authoring` skill（`.claude/skills/design-docs-authoring/`）を参照する。
+　新しい内容をどこへ書くか、どの節構成にするかは `design-docs-authoring` skill（`.claude/skills/design-docs-authoring/`）を参照する。
 
 ## 読む順序
 
-設計全体を理解する場合は、次の順序で読む。
+　設計全体を理解する場合は、次の順序で読む。
 
 1. [PROGRAM_MODEL.ja.md](PROGRAM_MODEL.ja.md)
 2. [SOURCE_MODEL.ja.md](SOURCE_MODEL.ja.md)
@@ -96,18 +96,18 @@ program state、operation、node の派生関係を定義する。
 - public / internal boundary
 - Rust core と Python / Node binding の関係
 
-個別 operation の意味論、座標系の選択理由、研究 scenario はこの文書へ集約しない。
+　個別 operation の意味論、座標系の選択理由、研究 scenario はこの文書へ集約しない。
 
 ### `decisions/`
 
-Architecture Decision Record(ADR)を置く。ファイル名・節構成は `design-docs-authoring` skill が定める形式に従う。model 文書には現在有効な規約を書き、なぜその規約を選んだか、どの案を退けたかは ADR に残す。
+　Architecture Decision Record(ADR)を置く。ファイル名・節構成は `design-docs-authoring` skill が定める形式に従う。model 文書には現在有効な規約を書き、なぜその規約を選んだか、どの案を退けたかは ADR に残す。
 
 ## 将来必要になった時点で追加する文書
 
-現時点では作成しない。
+　現時点では作成しない。
 
 - `LANGUAGE_ADAPTER_CONTRACT.ja.md`: second language 導入時
 - `PUBLIC_API_MODEL.ja.md`: Program State / Operation を stable API として公開する段階
 - `STORAGE_MODEL.ja.md`: lineage graph / dataset の永続形式が必要になった段階
 
-文書名を先に予約するためだけに空の design document を増やさない。
+　文書名を先に予約するためだけに空の design document を増やさない。

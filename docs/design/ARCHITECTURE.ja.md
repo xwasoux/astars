@@ -13,9 +13,9 @@
 
 ## この文書について
 
-この文書は、Astarsのdesign modelを実装上のlayer、crate、module、bindingへどう配置するかを定義する。
+　この文書は、Astarsのdesign modelを実装上のlayer、crate、module、bindingへどう配置するかを定義する。
 
-Program State、source座標、operation、lineageの意味論は各model文書が所有する。本書ではそれらを再定義せず、依存方向、所有境界、現在の実装とtarget architectureの差を扱う。
+　Program State、source座標、operation、lineageの意味論は各model文書が所有する。本書ではそれらを再定義せず、依存方向、所有境界、現在の実装とtarget architectureの差を扱う。
 
 ## Architecture Goals
 
@@ -37,7 +37,7 @@ Program State、source座標、operation、lineageの意味論は各model文書�
 
 ## System Boundary
 
-Astars engineは、program sourceをProgram Stateとして取り込み、structure queryとoperation適用を提供し、その派生関係を記録する。どのnodeを編集するか、生成variantをどう評価するかはconsumerが決める。
+　Astars engineは、program sourceをProgram Stateとして取り込み、structure queryとoperation適用を提供し、その派生関係を記録する。どのnodeを編集するか、生成variantをどう評価するかはconsumerが決める。
 
 ```mermaid
 flowchart TB
@@ -74,13 +74,13 @@ flowchart TB
     Provenance -. export .-> Storage
 ```
 
-Storageはtargetの概念境界だけを示す。永続形式が必要になるまで、専用crateや`STORAGE_MODEL`を先に作らない。
+　Storageはtargetの概念境界だけを示す。永続形式が必要になるまで、専用crateや`STORAGE_MODEL`を先に作らない。
 
 ## Target Layers
 
 ### Public Facade
 
-consumerとbindingが依存する入口を提供する。
+　consumerとbindingが依存する入口を提供する。
 
 - parse / state creation
 - structure query
@@ -88,11 +88,11 @@ consumerとbindingが依存する入口を提供する。
 - diagnostics
 - lineage query / export
 
-公開型はparser-neutralかつbinding-neutralでなければならない。各言語bindingはこの層の薄いmirror / wrapperに留める。
+　公開型はparser-neutralかつbinding-neutralでなければならない。各言語bindingはこの層の薄いmirror / wrapperに留める。
 
 ### Program State
 
-[PROGRAM_MODEL.ja.md](PROGRAM_MODEL.ja.md)のProgram Stateとstructure layerを所有する。
+　[PROGRAM_MODEL.ja.md](PROGRAM_MODEL.ja.md)のProgram Stateとstructure layerを所有する。
 
 - state snapshot
 - syntax / normalized / editable structure
@@ -100,11 +100,11 @@ consumerとbindingが依存する入口を提供する。
 - incomplete / recovered stateの区別
 - structure間mapping
 
-最終的なRust module名はmodelが固まるまで確定しない。現在の`syntax` moduleを機械的に`state`へrenameすることも、この文書だけでは決めない。
+　最終的なRust module名はmodelが固まるまで確定しない。現在の`syntax` moduleを機械的に`state`へrenameすることも、この文書だけでは決めない。
 
 ### Source Representation / Projection
 
-[SOURCE_MODEL.ja.md](SOURCE_MODEL.ja.md)のsource revision、byte coordinates、structure-to-source mappingを所有する。
+　[SOURCE_MODEL.ja.md](SOURCE_MODEL.ja.md)のsource revision、byte coordinates、structure-to-source mappingを所有する。
 
 - working source bytes
 - encoding metadataとoriginal representationとの関係
@@ -112,11 +112,11 @@ consumerとbindingが依存する入口を提供する。
 - source-backed / source-unbacked element
 - operation後のsource projection
 
-text spliceと将来のstructural projectionが同じsource invariantsを共有する境界である。
+　text spliceと将来のstructural projectionが同じsource invariantsを共有する境界である。
 
 ### Operation Application
 
-[OPERATION_MODEL.ja.md](OPERATION_MODEL.ja.md)のoperation lifecycleを実装する。
+　[OPERATION_MODEL.ja.md](OPERATION_MODEL.ja.md)のoperation lifecycleを実装する。
 
 - target resolution
 - precondition / validation
@@ -125,11 +125,11 @@ text spliceと将来のstructural projectionが同じsource invariantsを共有�
 - application result
 - replay / compositionに必要なoperation value
 
-Stage 2ではstructure-addressed text editを扱い、Stage 5ではgraph-native operationを扱う。同じlayerであっても内部方式が同一である必要はない。
+　同じlayerであっても内部方式が同一である必要はない。Stage 2ではstructure-addressed text editを扱い、Stage 5ではgraph-native operationを扱う。
 
 ### Provenance / Lineage
 
-[PROVENANCE_MODEL.ja.md](PROVENANCE_MODEL.ja.md)のstate / operation / node lineageを所有する。
+　[PROVENANCE_MODEL.ja.md](PROVENANCE_MODEL.ja.md)のstate / operation / node lineageを所有する。
 
 - StateId / OperationId
 - derivation DAG
@@ -138,11 +138,11 @@ Stage 2ではstructure-addressed text editを扱い、Stage 5ではgraph-native 
 - deleted / inserted elementの追跡
 - dataset再現用export
 
-Stage 2の単発`EditResult`に全lineage責務を詰め込まない。lineageは複数state / operationを跨ぐ上位の文脈を必要とする。
+　Stage 2の単発`EditResult`に全lineage責務を詰め込まない。lineageは複数state / operationを跨ぐ上位の文脈を必要とする。
 
 ### Language / Parser Adapter
 
-parser固有処理を隔離する。
+　parser固有処理を隔離する。
 
 - language selection
 - parse / incremental re-parse
@@ -150,22 +150,22 @@ parser固有処理を隔離する。
 - parser recovery情報のdiagnostics化
 - grammar field / kind情報の取り込み
 
-tree-sitter型はこの境界より上のstable public APIに出さない。second languageを実装する時点でadapter contractを独立文書化する。
+　tree-sitter型はこの境界より上のstable public APIに出さない。second languageを実装する時点でadapter contractを独立文書化する。
 
 ### Bindings
 
-Python / Node固有のFFI表現、error変換、命名規約を所有する。
+　Python / Node固有のFFI表現、error変換、命名規約を所有する。
 
 - core valueのwrapper / mirror
 - language runtimeに適したcollection / optional表現
 - exception / thrown errorへの変換
 - package entry point
 
-binding間で外形を完全一致させることより、core semanticsを一致させることを優先する。
+　binding間で外形を完全一致させることより、core semanticsを一致させることを優先する。
 
 ## Dependency Rules
 
-依存方向は次を原則とする。
+　依存方向は次を原則とする。
 
 ```text
 consumer
@@ -185,11 +185,11 @@ consumer
 - source layerは特定operation kindだけを前提にしない
 - downstream packageや研究実験はcoreから参照しない
 
-循環依存を避けるため、model間の共有valueは一方向の所有か小さな共通valueとして定義する。便宜のために巨大な`ProgramState` moduleへ全責務を集約しない。
+　循環依存を避けるため、model間の共有valueは一方向の所有か小さな共通valueとして定義する。便宜のために巨大な`ProgramState` moduleへ全責務を集約しない。
 
 ## Target Ownership Map
 
-以下は責務の割当であり、将来のfile名を確定するものではない。
+　以下は責務の割当であり、将来のfile名を確定するものではない。
 
 | Design concept | Target owner | External boundary |
 |---|---|---|
@@ -202,11 +202,11 @@ consumer
 | Node runtime representation | `bindings/node` | npm package |
 | variant selection / evaluation | downstream research / agent code | Astars外 |
 
-Provenanceを`astars-core`内部に置くか、複数stateを管理する別crateへ置くかは未決定である。単一stateのvalue modelとdataset全体のworkspace modelを分ける可能性がある。
+　Provenanceを`astars-core`内部に置くか、複数stateを管理する別crateへ置くかは未決定である。単一stateのvalue modelとdataset全体のworkspace modelを分ける可能性がある。
 
 ## Current Implementation
 
-現行Rust実装は[ROADMAP.ja.md](../strategy/ROADMAP.ja.md)のStage 2を部分的に実装している。
+　現行Rust実装は[ROADMAP.ja.md](../strategy/ROADMAP.ja.md)のStage 2を部分的に実装している。
 
 ```text
 crates/astars-core/src/
@@ -237,9 +237,9 @@ prototype-python/
 - `AstarsError`
 - `parse_str`, `parse_bytes`, `parse_file`
 
-`syntax.rs`は現在、Program Stateの一部、source representation、query、text edit、incremental parse coordinationをまとめて担っている。Stage 2の小さな実装としては成立しているが、target model上は複数責務に跨る。
+　`syntax.rs`は現在、Program Stateの一部、source representation、query、text edit、incremental parse coordinationをまとめて担っている。Stage 2の小さな実装としては成立しているが、target model上は複数責務に跨る。
 
-`parse`はprivate moduleであり、`ParseAdapter`と`parser_for`をcrate内だけへ公開する。`tree_sitter::Tree`は`SyntaxTree`のprivate fieldとしてincremental re-parseに使われ、public APIには現れない。
+　`parse`はprivate moduleであり、`ParseAdapter`と`parser_for`をcrate内だけへ公開する。`tree_sitter::Tree`は`SyntaxTree`のprivate fieldとしてincremental re-parseに使われ、public APIには現れない。
 
 ```mermaid
 classDiagram
@@ -279,31 +279,31 @@ classDiagram
     ParseAdapter ..> SyntaxTree
 ```
 
-`replace`はtarget nodeのspanをtext spliceし、tree-sitterのincremental parseを用いて新しい`SyntaxTree`を返す。`diff_with`はline diffから複数text editを作り、二sourceのchanged rangeを得る。どちらもnode correspondenceや永続lineageを生成しない。
+　`replace`はtarget nodeのspanをtext spliceし、tree-sitterのincremental parseを用いて新しい`SyntaxTree`を返す。`diff_with`はline diffから複数text editを作り、二sourceのchanged rangeを得る。どちらもnode correspondenceや永続lineageを生成しない。
 
 ### Python Binding
 
-`bindings/python`はpyo3 wrapperとして次を公開する。
+　`bindings/python`はpyo3 wrapperとして次を公開する。
 
 - `PyLang`, `PyParseResult`, `PySyntaxTree`
 - `PyNodeInfo`, `PyDiagnostic`, `PyEditResult`
 - `parse_str`, `parse_bytes`, `parse_file`
 
-`PySyntaxTree` / `PyEditResult`はcore valueをprivate fieldに保持する。tree dumpのbulk exportを持つが、model semanticsはcore側に委譲する。
+　`PySyntaxTree` / `PyEditResult`はcore valueをprivate fieldに保持する。tree dumpのbulk exportを持つが、model semanticsはcore側に委譲する。
 
 ### Node Binding
 
-`bindings/node`はnapi-rs wrapperとして次を公開する。
+　`bindings/node`はnapi-rs wrapperとして次を公開する。
 
 - `JsLang`, `JsSyntaxTree`
 - `JsNodeInfo`, `JsDiagnostic`, `JsEditResult`
 - `parseStr`, `parseBytes`, `parseFile`
 
-Node側には`JsParseResult`がない。napi-rsの表現制約から、`lang`を`JsSyntaxTree`のgetterとして持ち、parse関数はtreeを直接返す。この外形差はbinding concernであり、coreのProgram Model差ではない。
+　Node側には`JsParseResult`がない。napi-rsの表現制約から、`lang`を`JsSyntaxTree`のgetterとして持ち、parse関数はtreeを直接返す。この外形差はbinding concernであり、coreのProgram Model差ではない。
 
 ### Frozen Python Prototype
 
-`prototype-python/`はactive implementationではなく、旧研究実装の設計判断とedge caseを参照するために保持する。新機能を二重実装する場所にはしない。
+　`prototype-python/`はactive implementationではなく、旧研究実装の設計判断とedge caseを参照するために保持する。新機能を二重実装する場所にはしない。
 
 ## Target / Current Gap
 
@@ -325,7 +325,7 @@ Node側には`JsParseResult`がない。napi-rsの表現制約から、`lang`を
 
 ### Stage 2: Structure-Addressed Source Edit
 
-現行構成を壊さず、次を明示的なvalueへ寄せる。
+　現行構成を壊さず、次を明示的なvalueへ寄せる。
 
 - source revision
 - operation input / target / result
@@ -333,7 +333,7 @@ Node側には`JsParseResult`がない。napi-rsの表現制約から、`lang`を
 - edit-derived state transition
 - current `replace` semanticsのtestable contract
 
-この段階ではtext splice + re-parseを維持してよい。
+　この段階ではtext splice + re-parseを維持してよい。
 
 ### Stage 3: First-Class Structural Edit Operations
 
@@ -343,7 +343,7 @@ Node側には`JsParseResult`がない。napi-rsの表現制約から、`lang`を
 - sequential operation sequence
 - source patchとstructural intentの区別
 
-Stage 2のvariant生成をoperation objectの列として記録し、同じoriginへ再適用できることを検証する。永続lineage graphはまだ導入しない。
+　Stage 2のvariant生成をoperation objectの列として記録し、同じoriginへ再適用できることを検証する。永続lineage graphはまだ導入しない。
 
 ### Stage 4: Variant and Lineage Model
 
@@ -354,7 +354,7 @@ Stage 2のvariant生成をoperation objectの列として記録し、同じorigi
 - sequential editとoriginからのindependent branch
 - independent trees間のinferred correspondenceとの統合境界
 
-複数stateを管理するworkspace境界をこの段階で確定する。
+　複数stateを管理するworkspace境界をこの段階で確定する。
 
 ### Stage 5: Graph-Native Transformation and Incomplete States
 
@@ -363,7 +363,7 @@ Stage 2のvariant生成をoperation objectの列として記録し、同じorigi
 - graphからsourceへのprojection
 - parser tree / normalized structure / editable graph間mapping
 
-Stage 5の型をStage 2へ前倒しで固定せず、Stage 2で必要なidentityとoperation contractが後から拡張可能かを検証する。
+　Stage 5の型をStage 2へ前倒しで固定せず、Stage 2で必要なidentityとoperation contractが後から拡張可能かを検証する。
 
 ## Public / Internal Boundary
 
@@ -384,7 +384,7 @@ Stage 5の型をStage 2へ前倒しで固定せず、Stage 2で必要なidentity
 - pyo3 / napi-rsの型
 - graph projectionの中間表現
 
-型がpublicであることと、永続serialization formatがstableであることは区別する。研究datasetの再現に必要なformatは、Stage 3以降にversioningを含めて決める。
+　型がpublicであることと、永続serialization formatがstableであることは区別する。研究datasetの再現に必要なformatは、Stage 3以降にversioningを含めて決める。
 
 ## Architectural Invariants
 
@@ -407,4 +407,4 @@ Stage 5の型をStage 2へ前倒しで固定せず、Stage 2で必要なidentity
 - Python / Node bindingでoperation serialization形式を共有するか
 - public API stabilityと研究用experimental APIをどう分けるか
 
-これらの決定は実装着手時にADRへ記録し、model文書には決定後の規約だけを反映する。
+　これらの決定は実装着手時にADRへ記録し、model文書には決定後の規約だけを反映する。

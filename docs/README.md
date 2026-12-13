@@ -2,11 +2,11 @@
 
 関連戦略: [strategy/STRATEGY.ja.md](strategy/STRATEGY.ja.md)
 
-この文書は、`docs/` 以下のドキュメントがどの粒度・どのディレクトリに分かれているかを示す索引である。
+　この文書は、`docs/` 以下のドキュメントがどの粒度・どのディレクトリに分かれているかを示す索引である。
 
-当面は日本語版を primary document とする。英語版は、戦略文書群が安定してからまとめて同期する。
+　当面は日本語版を primary document とする。英語版は、戦略文書群が安定してからまとめて同期する。
 
-文書構成は次の通り。分割の基準は、読む人の関心である。
+　文書構成は次の通り。分割の基準は、読む人の関心である。
 
 - `docs/` 直下: どのカテゴリにも固定しない、または常に最初に読む文書
   - `README.md`: 本書。ドキュメント構成の索引
@@ -28,4 +28,4 @@
   - `RELEASE_PROCESS.ja.md`: build、検証、tag、publishの反復手順
   - `NEXT_RELEASE.ja.md`: 次の1releaseのscope、non-goal、evidence gate
 
-戦略判断を知りたい人は`strategy/`、実装に入る人は`design/`、次に何をやるかを知りたい人は`ACTION_ITEMS.ja.md` / `release/NEXT_RELEASE.ja.md`を読む、という状態を目指す。
+　戦略判断を知りたい人は`strategy/`、実装に入る人は`design/`、次に何をやるかを知りたい人は`ACTION_ITEMS.ja.md` / `release/NEXT_RELEASE.ja.md`を読む、という状態を目指す。

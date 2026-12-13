@@ -14,9 +14,9 @@
 
 ## この文書について
 
-この文書は、Astarsがprogram structureに対するoperationをどのように表現し、検証し、Program Stateへ適用するかを定義する。
+　この文書は、Astarsがprogram structureに対するoperationをどのように表現し、検証し、Program Stateへ適用するかを定義する。
 
-operationは単発method callの副作用ではなく、保存・説明・再生・比較できるfirst-class valueへ発展させる。variant graphやnode lineageは`PROVENANCE_MODEL`、source bytesへのprojectionは[SOURCE_MODEL.ja.md](SOURCE_MODEL.ja.md)で扱う。
+　operationは単発method callの副作用ではなく、保存・説明・再生・比較できるfirst-class valueへ発展させる。variant graphやnode lineageは`PROVENANCE_MODEL`、source bytesへのprojectionは[SOURCE_MODEL.ja.md](SOURCE_MODEL.ja.md)で扱う。
 
 ## Goals
 
@@ -40,9 +40,9 @@ operationは単発method callの副作用ではなく、保存・説明・再生
 
 ## Operationとは何か
 
-Operationは、特定のProgram Stateまたはそのstructureを対象に、別のProgram Stateを生成するための明示的な変更記述である。
+　Operationは、特定のProgram Stateまたはそのstructureを対象に、別のProgram Stateを生成するための明示的な変更記述である。
 
-概念的には次を持つ。
+　概念的には次を持つ。
 
 ```text
 Operation
@@ -54,11 +54,11 @@ Operation
   └─ Metadata
 ```
 
-Rustやbindingでこの単一型をそのまま公開することは現時点で要求しない。
+　Rustやbindingでこの単一型をそのまま公開することは現時点で要求しない。
 
 ### Kind
 
-operationの意味を表す。
+　operationの意味を表す。
 
 段階ごとの候補:
 
@@ -74,21 +74,21 @@ operationの意味を表す。
 | 5     | MoveSubtree                          | source + destination relation | none               | 未決定(ADR 0005で見送り) |
 | 5     | GraftSubtree                         | destination relation           | external subtree   | 未決定 |
 
-この表は実装予定APIを確定するものではない。「決定」はADRで採用したが未実装、「未決定」は候補のままであることを示す。[ADR 0005](decisions/0005-stage-3-minimum-operation-set.ja.md)。
+　この表は実装予定APIを確定するものではない。「決定」はADRで採用したが未実装、「未決定」は候補のままであることを示す。[ADR 0005](decisions/0005-stage-3-minimum-operation-set.ja.md)。
 
 ### Input State Reference
 
-operationは、どのstateを前提に作られたかを識別する。
+　operationは、どのstateを前提に作られたかを識別する。
 
-state referenceなしでtree-local NodeIdだけを保存すると、別stateへ誤適用できてしまう。少なくとも適用時にtargetがinput stateへ属することを検証する。
+　state referenceなしでtree-local NodeIdだけを保存すると、別stateへ誤適用できてしまう。少なくとも適用時にtargetがinput stateへ属することを検証する。
 
-StateIdの具体形式は`PROGRAM_MODEL` / `PROVENANCE_MODEL`で決める。
+　StateIdの具体形式は`PROGRAM_MODEL` / `PROVENANCE_MODEL`で決める。
 
 ### Target
 
-operation対象を示す。
+　operation対象を示す。
 
-target表現には異なる段階がある。
+　target表現には異なる段階がある。
 
 1. **State-local NodeId**
    - 現在のtree内では明確
@@ -103,11 +103,11 @@ target表現には異なる段階がある。
    - variantをまたいでorigin nodeを参照する
    - provenance modelが必要
 
-selector DSLはtarget modelの一実装候補であり、先に導入しない。
+　selector DSLはtarget modelの一実装候補であり、先に導入しない。
 
 ### Payload
 
-operationで挿入・置換する内容。
+　operationで挿入・置換する内容。
 
 - source text / bytes
 - source fragment + language
@@ -115,11 +115,11 @@ operationで挿入・置換する内容。
 - existing subtree reference
 - external subtree snapshot
 
-text payloadはstructure-addressed source edit、structural payloadはgraph-native editに対応する。両者を同じものとして扱わない。
+　text payloadはstructure-addressed source edit、structural payloadはgraph-native editに対応する。両者を同じものとして扱わない。
 
 ### Preconditions
 
-operation作成時に期待したstate条件。
+　operation作成時に期待したstate条件。
 
 候補:
 
@@ -130,11 +130,11 @@ operation作成時に期待したstate条件。
 - target uniqueness
 - language
 
-preconditionはstale operationや誤target適用を検出するために使う。どこまで必須にするかはStage 3のreplay実証から決める。
+　preconditionはstale operationや誤target適用を検出するために使用する。どこまで必須にするかはStage 3のreplay実証から決める。
 
 ## Operation Lifecycle
 
-operationは次のpipelineを通る。
+　operationは次のpipelineを通る。
 
 ```mermaid
 flowchart LR
@@ -152,15 +152,15 @@ flowchart LR
 
 ### 1. Create / Decode
 
-API call、serialized data、LLM tool output等からoperation valueを得る。
+　API call、serialized data、LLM tool output等からoperation valueを得る。
 
-この段階ではoperationが適用可能とは限らない。
+　この段階ではoperationが適用可能とは限らない。
 
 ### 2. Resolve Target
 
-target expressionをinput state内の具体的node / relationへ解決する。
+　target expressionをinput state内の具体的node / relationへ解決する。
 
-結果は少なくとも次を区別する。
+　結果は少なくとも次を区別する。
 
 - exactly one target
 - no target
@@ -168,11 +168,11 @@ target expressionをinput state内の具体的node / relationへ解決する。
 - target belongs to another state
 - stale target
 
-最初の候補をsilentに選ばない。
+　最初の候補をsilentに選ばない。
 
 ### 3. Validate
 
-operationを適用する前に検証する。
+　operationを適用する前に検証する。
 
 検証例:
 
@@ -184,29 +184,29 @@ operationを適用する前に検証する。
 - precondition一致
 - move先が自分のdescendantではない等のgraph constraint
 
-validation failureはProgram Stateを変更せず、制御されたerror / resultとして返す。
+　validation failureはProgram Stateを変更せず、制御されたerror / resultとして返す。
 
 ### 4. Apply
 
-Stageに応じて異なるbackendを使う。
+　Stageに応じて異なるbackendを使用する。
 
 - Stage 2: source bytes splice
 - Stage 3: relation-aware localized source edit
 - Stage 5: editable program graph transformation
 
-適用はinput stateを破壊せず、新しいcandidate stateを生成する。
+　適用はinput stateを破壊せず、新しいcandidate stateを生成する。
 
 ### 5. Project Source
 
-graph operationの場合、必要に応じてstructureをsourceへ投影する。
+　graph operationの場合、必要に応じてstructureをsourceへ投影する。
 
-投影不能でもgraph stateとoperation recordを破棄しない。詳細は[SOURCE_MODEL.ja.md](SOURCE_MODEL.ja.md)を参照。
+　投影不能でもgraph stateとoperation recordを破棄しない。詳細は[SOURCE_MODEL.ja.md](SOURCE_MODEL.ja.md)を参照。
 
 ### 6. Parse / Inspect Result
 
-sourceが得られた場合、再parseしてsyntax structureとdiagnosticsを得る。
+　sourceが得られた場合、再parseしてsyntax structureとdiagnosticsを得る。
 
-diagnosticがあることはoperation application自体の失敗と同義ではない。研究用途ではincomplete resultが意図した結果の場合がある。
+　diagnosticがあることはoperation application自体の失敗と同義ではない。研究用途ではincomplete resultが意図した結果の場合がある。
 
 ### 7. Produce Operation Result
 
@@ -226,11 +226,11 @@ Operation Result
 
 ### 8. Record Provenance
 
-成功したoperationとoutput stateの関係をlineageへ記録する。validation failureをlineage eventとして残すかはprovenance modelで決める。
+　成功したoperationとoutput stateの関係をlineageへ記録する。validation failureをlineage eventとして残すかはprovenance modelで決める。
 
 ## Operation Success Semantics
 
-「operationが成功した」と「結果programがvalidである」を分離する。
+　「operationが成功した」と「結果programがvalidである」を分離する。
 
 | Application | Source Projection | Parse           | 意味                                     |
 | ----------- | ----------------- | --------------- | ---------------------------------------- |
@@ -240,11 +240,11 @@ Operation Result
 | success     | unavailable       | not attempted   | graph上のみ存在するresult                |
 | success     | failure           | not attempted   | graph editは成立したがsource投影できない |
 
-研究workflowでは後半の状態もデータとして保持する。
+　研究workflowでは後半の状態もデータとして保持する。
 
 ## Structure-Addressed Text Edit
 
-現行Stage 2の中心operation。
+　現行Stage 2の中心operation。
 
 ```mermaid
 flowchart LR
@@ -267,11 +267,11 @@ flowchart LR
 - indentation / separatorをpayload側が知る必要がある
 - target nodeが消えた事実以外のprovenanceが弱い
 - zero-width insertionの意味論がspan overlapだけでは不十分
-- operation replayにtree-local NodeIdをそのまま使えない
+- operation replayにtree-local NodeIdをそのまま使用できない
 
 ## Relative Source Operation
 
-Stage 3への橋渡しとして、node relationから挿入位置を解決するoperationを検討する。
+　Stage 3への橋渡しとして、node relationから挿入位置を解決するoperationを検討する。
 
 例:
 
@@ -280,13 +280,13 @@ Stage 3への橋渡しとして、node relationから挿入位置を解決する
 - first / last child of body
 - replace field
 
-これはまだtext payloadを使うが、呼び出し側がbyte offset、改行、indentationを直接組み立てる責務を減らす。
+　これはまだtext payloadを使用するが、呼び出し側がbyte offset、改行、indentationを直接組み立てる責務を減らす。
 
-どのrelationをgenericに提供できるかはPython reference workflowで実証する。
+　どのrelationをgenericに提供できるかはPython reference workflowで実証する。
 
 ## Graph-Native Operation
 
-Stage 5ではsource spanではなくprogram graphを直接変更する。
+　Stage 5ではsource spanではなくprogram graphを直接変更する。
 
 必要となる性質:
 
@@ -298,13 +298,13 @@ Stage 5ではsource spanではなくprogram graphを直接変更する。
 - source projection
 - operation composition
 
-graph editが成立してもlanguage syntaxとしてcompleteとは限らない。不完全状態を明示的に表現できることが要件である。
+　graph editが成立してもlanguage syntaxとしてcompleteとは限らない。不完全状態を明示的に表現できることが要件である。
 
 ## Replay
 
-operationを保存し、同じ前提stateへ再適用して同じresultを得られることを目指す。
+　operationを保存し、同じ前提stateへ再適用して同じresultを得られることを目指す。
 
-replayには少なくとも次が必要となる。
+　replayには少なくとも次が必要となる。
 
 - operation serialization
 - input state / revisionの識別
@@ -313,11 +313,11 @@ replayには少なくとも次が必要となる。
 - deterministic application
 - projection規約
 
-「同じresult」は、source bytes一致、structure一致、operation semantics一致のどれを要求するかで異なる。Stage 3でreference workflowに合わせて定義する。
+　「同じresult」は、source bytes一致、structure一致、operation semantics一致のどれを要求するかで異なる。Stage 3でreference workflowに合わせて定義する。
 
 ## Composition
 
-複数operationをsequenceとして適用する。
+　複数operationをsequenceとして適用する。
 
 ```mermaid
 graph TD;
@@ -329,7 +329,7 @@ graph TD;
   C([State C])
 ```
 
-Op2はState Bを前提とするため、単純にOp1と交換できるとは限らない。
+　Op2はState Bを前提とするため、単純にOp1と交換できるとは限らない。
 
 将来検討する性質:
 
@@ -340,11 +340,11 @@ Op2はState Bを前提とするため、単純にOp1と交換できるとは限�
 - inverse operation
 - transaction-like all-or-nothing apply
 
-初期Stageではsequential compositionのみを基準にし、一般的なoperation algebraを先に作らない。
+　初期Stageではsequential compositionのみを基準にし、一般的なoperation algebraを先に作らない。
 
 ## Relation to Structural Diff
 
-既知operationの適用と、独立した二stateからoperationを推定するdiffを区別する。
+　既知operationの適用と、独立した二stateからoperationを推定するdiffを区別する。
 
 ```mermaid
 flowchart LR
@@ -362,7 +362,7 @@ flowchart LR
   end
 ```
 
-`diff_with`は後者をline-based changed rangeで近似する現行機能である。GumTree型matchingは`PROVENANCE_MODEL`で、unknown lineage間のcorrespondence推定として扱う。
+　`diff_with`は後者をline-based changed rangeで近似する現行機能である。GumTree型matchingは`PROVENANCE_MODEL`で、unknown lineage間のcorrespondence推定として扱う。
 
 ## Operation Invariants
 
@@ -379,7 +379,7 @@ flowchart LR
 
 ## Current Stage
 
-現在のRust coreは次を実装している。
+　現在のRust coreは次を実装している。
 
 - `SyntaxTree::replace(NodeId, &str) -> EditResult`
 - `SyntaxTree::diff_with(&[u8]) -> EditResult`
@@ -388,9 +388,9 @@ flowchart LR
 - `unchanged_in` / `unchanged`によるbyte-range overlap判定
 - Python / Node bindingへのmirror API
 
-現在の`EditResult`はoperation valueを保持せず、treeとchange rangeを持つ。target ownership、operation serialization、replay、lineageは未実装である。
+　現在の`EditResult`はoperation valueを保持せず、treeとchange rangeを持つ。target ownership、operation serialization、replay、lineageは未実装である。
 
-`delete` / `insert_before` / `insert_after`は[ADR 0005](decisions/0005-stage-3-minimum-operation-set.ja.md)で決定済みだが未実装。
+　`delete` / `insert_before` / `insert_after`は[ADR 0005](decisions/0005-stage-3-minimum-operation-set.ja.md)で決定済みだが未実装。
 
 ## Known Gaps
 

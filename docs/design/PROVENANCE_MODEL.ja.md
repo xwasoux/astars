@@ -11,9 +11,9 @@
 
 ## この文書について
 
-この文書は、Program State、operation、nodeの派生関係をどのように保持し、問い合わせるかを定義する。
+　この文書は、Program State、operation、nodeの派生関係をどのように保持し、問い合わせるかを定義する。
 
-既知operationによって生成されたvariant lineageと、由来の分からない独立した二state間で推定するstructural correspondenceを区別する。operation自体の適用規約は[OPERATION_MODEL.ja.md](OPERATION_MODEL.ja.md)、stateとnodeの基本概念は[PROGRAM_MODEL.ja.md](PROGRAM_MODEL.ja.md)で扱う。
+　既知operationによって生成されたvariant lineageと、由来の分からない独立した二state間で推定するstructural correspondenceを区別する。operation自体の適用規約は[OPERATION_MODEL.ja.md](OPERATION_MODEL.ja.md)、stateとnodeの基本概念は[PROGRAM_MODEL.ja.md](PROGRAM_MODEL.ja.md)で扱う。
 
 ## Goals
 
@@ -37,7 +37,7 @@
 
 ## Provenance Graph
 
-Provenance Graphは、Program StateとOperation eventをnodeとして持ち、input / result関係を有向edgeで結ぶgraphである。
+　Provenance Graphは、Program StateとOperation eventをnodeとして持ち、input / result関係を有向edgeで結ぶgraphである。
 
 ```mermaid
 graph LR
@@ -48,7 +48,7 @@ graph LR
   A --> O --> B
 ```
 
-概念的にはbipartite graphとして表せる。
+　概念的にはbipartite graphとして表せる。
 
 ```mermaid
 graph LR
@@ -65,21 +65,21 @@ graph LR
   A --> OZ --> D
 ```
 
-この例では、State B / Cがsequential lineage、State B / Dが同じoriginから分岐したindependent variantである。
+　この例では、State B / Cがsequential lineage、State B / Dが同じoriginから分岐したindependent variantである。
 
-以下でstate間の関係だけを説明する図ではOperationをedge labelとして省略する場合がある。完全なProvenance Graph上では、上図と同様に各Operation eventを独立したnodeとして扱う。
+　以下でstate間の関係だけを説明する図ではOperationをedge labelとして省略する場合がある。完全なProvenance Graph上では、上図と同様に各Operation eventを独立したnodeとして扱う。
 
 ### Acyclicity
 
-state derivationは原則DAGとする。同一内容のstateへ戻るinverse operationがあっても、新しいstate identityを持つsnapshotとして記録し、lineage edge自体をcycleにしない。
+　state derivationは原則DAGとする。同一内容のstateへ戻るinverse operationがあっても、新しいstate identityを持つsnapshotとして記録し、lineage edge自体をcycleにしない。
 
-content equalityとstate identityを分離する。
+　content equalityとstate identityを分離する。
 
 ## Identity
 
 ### State Identity
 
-Provenance Graph内でProgram Stateを識別するidentity。
+　Provenance Graph内でProgram Stateを識別するidentity。
 
 候補:
 
@@ -88,17 +88,17 @@ Provenance Graph内でProgram Stateを識別するidentity。
 - content hash
 - origin + operation path
 
-content hashだけでは、同じsourceへ異なるoperation系列で到達したprovenanceを区別できない。したがってstate identityとcontent identityは別概念とする。
+　content hashだけでは、同じsourceへ異なるoperation系列で到達したprovenanceを区別できない。したがってstate identityとcontent identityは別概念とする。
 
 ### Operation Identity
 
-適用されたoperation eventを識別するidentity。
+　適用されたoperation eventを識別するidentity。
 
-同じoperation descriptionを同じstateへ二回適用した場合でも、eventとして別identityを持ち得る。operation value equalityとapplication event identityを分ける。
+　同じoperation descriptionを同じstateへ二回適用した場合でも、eventとして別identityを持ち得る。operation value equalityとapplication event identityを分ける。
 
 ### Node Identity
 
-local NodeIdは一つのstate / structure内だけで有効である。cross-stateではidentity一致ではなくcorrespondence relationを使う。
+　local NodeIdは一つのstate / structure内だけで有効である。cross-stateではidentity一致ではなくcorrespondence relationを使用する。
 
 ```text
 (State A, Node 12) -- correspondence --> (State B, Node 8)
@@ -108,20 +108,20 @@ local NodeIdは一つのstate / structure内だけで有効である。cross-sta
 
 ### Direct Parent
 
-一回のoperation applicationで直接派生したstate。
+　一回のoperation applicationで直接派生したstate。
 
 ```text
 parent(State B) = State A
 via(State B) = Operation X
 ```
 
-一つのoperationが複数input stateを取るmerge / graftを将来扱う場合、parentは複数になり得る。Stage 4ではsingle-parent operationを基準にする。
+　一つのoperationが複数input stateを取るmerge / graftを将来扱う場合、parentは複数になり得る。Stage 4ではsingle-parent operationを基準にする。
 
 ### Origin
 
-variant生成workflowの基準となるstate。
+　variant生成workflowの基準となるstate。
 
-Sequential variantではdirect parentとoriginが異なり得る。
+　Sequential variantではdirect parentとoriginが異なり得る。
 
 ```mermaid
 graph TD;
@@ -138,13 +138,13 @@ direct_parent(C) = B
 origin(C) = A
 ```
 
-originは必ずrepositoryの最初のsourceを意味するわけではない。experiment / branchの基準stateを明示的に選べる必要がある。
+　originは必ずrepositoryの最初のsourceを意味するわけではない。experiment / branchの基準stateを明示的に選べる必要がある。
 
 ### Branch
 
-同じoriginまたはparentから複数stateが派生する関係。
+　同じoriginまたはparentから複数stateが派生する関係。
 
-Independent Subtree Variantsは次のように表現する。
+　Independent Subtree Variantsは次のように表現する。
 
 ```mermaid
 graph TD;
@@ -156,11 +156,11 @@ graph TD;
   C(["State C"])
 ```
 
-State BとState Cのlocal NodeIdを直接比較しない。共通originへのcorrespondenceを通じて比較する。
+　State BとState Cのlocal NodeIdを直接比較しない。共通originへのcorrespondenceを通じて比較する。
 
 ## Node Correspondence
 
-Node Correspondenceは、異なるstateのnode間の関係を表す。
+　Node Correspondenceは、異なるstateのnode間の関係を表す。
 
 ### Relation Kinds
 
@@ -176,11 +176,11 @@ Node Correspondenceは、異なるstateのnode間の関係を表す。
 - **Merged**: 複数originが一つのnodeへ統合された
 - **Unknown**: 対応を確定できない
 
-Stage 4でこの全enumを実装するとは限らない。reference workflowに必要な最小集合から始める。
+　Stage 4でこの全enumを実装するとは限らない。reference workflowに必要な最小集合から始める。
 
 ### Evidence
 
-correspondenceには根拠を持たせる。
+　correspondenceには根拠を持たせる。
 
 - known operation
 - unchanged shared subtree
@@ -190,15 +190,15 @@ correspondenceには根拠を持たせる。
 - heuristic / similarity score
 - user assertion
 
-known operationから得た関係と、heuristicに推定した関係を同じ確実性で扱わない。
+　known operationから得た関係と、heuristicに推定した関係を同じ確実性で扱わない。
 
 ### Confidence
 
-inferred correspondenceにはconfidence / algorithm metadataが必要になり得る。known operation由来のcorrespondenceは、operation validationが成功した範囲でdeterministic evidenceとして扱える。
+　inferred correspondenceにはconfidence / algorithm metadataが必要になり得る。known operation由来のcorrespondenceは、operation validationが成功した範囲でdeterministic evidenceとして扱える。
 
 ## Deleted Elements
 
-削除nodeはnew stateのactive structureから消えるが、provenanceから消してはならない。
+　削除nodeはnew stateのactive structureから消えるが、provenanceから消してはならない。
 
 最低限保持する候補:
 
@@ -216,11 +216,11 @@ inferred correspondenceにはconfidence / algorithm metadataが必要になり�
 3. editable graph内にinactive nodeを保持する
 4. Extended ASTのplaceholderとして保持する
 
-Program ModelとOperation Modelの実証後に選択する。
+　Program ModelとOperation Modelの実証後に選択する。
 
 ## Incomplete State Lineage
 
-incomplete stateも通常stateと同じlineageに置く。
+　incomplete stateも通常stateと同じlineageに置く。
 
 ```mermaid
 graph LR
@@ -234,13 +234,13 @@ graph LR
   INC --> INS --> CS2
 ```
 
-途中stateをlineageから省略すると、編集意図と学習過程を失う。compile / parseの成否はstate factとして持ち、lineage inclusionの条件にしない。
+　途中stateをlineageから省略すると、編集意図と学習過程を失う。compile / parseの成否はstate factとして持ち、lineage inclusionの条件にしない。
 
-external sourceとして受け取ったsyntax errorはprovenanceを持たないroot stateになり得る。Astarsが未知のparent operationを推定して補わない。
+　external sourceとして受け取ったsyntax errorはprovenanceを持たないroot stateになり得る。Astarsが未知のparent operationを推定して補わない。
 
 ## Operation Sequence
 
-stateへのpathとしてoperation sequenceを取得できる。
+　stateへのpathとしてoperation sequenceを取得できる。
 
 ```text
 path(origin, variant) = [Op1, Op2, Op3]
@@ -254,30 +254,30 @@ path(origin, variant) = [Op1, Op2, Op3]
 - descendants generated by a target node / operation kind
 - all variants where an origin node is deleted / updated
 
-DAGで複数pathが存在する場合のcanonical pathは未決定。Stage 4ではsingle-parent lineageを基準にする。
+　DAGで複数pathが存在する場合のcanonical pathは未決定。Stage 4ではsingle-parent lineageを基準にする。
 
 ## Known Lineage vs Inferred Correspondence
 
 ### Known Lineage
 
-Astarsがoperationを適用してstateを生成した場合。
+　Astarsがoperationを適用してstateを生成した場合。
 
 - input stateを知っている
 - operationを知っている
 - resolved targetを知っている
 - output stateを知っている
 
-可能な限りoperation application時にcorrespondenceを記録し、後からdiffで再推定しない。
+　可能な限りoperation application時にcorrespondenceを記録し、後からdiffで再推定しない。
 
 ### Inferred Correspondence
 
-Gitの前後revision等、operation logなしで二つのstateが与えられた場合。
+　Gitの前後revision等、operation logなしで二つのstateが与えられた場合。
 
 ```text
 State A -- unknown history --> State B
 ```
 
-この場合はmatching / diff algorithmで対応を推定する。
+　この場合はmatching / diff algorithmで対応を推定する。
 
 - line-based diff
 - token diff
@@ -285,13 +285,13 @@ State A -- unknown history --> State B
 - GumTree型tree matching
 - semantic / embedding based matching
 
-推定結果はalgorithmとconfidenceを記録する。known lineageへ変換して事実として扱わない。
+　推定結果はalgorithmとconfidenceを記録する。known lineageへ変換して事実として扱わない。
 
 ## Relation to Current `diff_with`
 
-現行`SyntaxTree::diff_with`は、old / new sourceのline-based diffを複数`InputEdit`へ変換し、changed rangeとのspan overlapでold/new nodeを分類する。
+　現行`SyntaxTree::diff_with`は、old / new sourceのline-based diffを複数`InputEdit`へ変換し、changed rangeとのspan overlapでold/new nodeを分類する。
 
-これは次の意味で限定的である。
+　これは次の意味で限定的である。
 
 - node matchingを行わない
 - rename / move / updateを区別しない
@@ -299,11 +299,11 @@ State A -- unknown history --> State B
 - byte range classificationでありnode provenanceではない
 - input editは推定されたtext hunkで、実際の編集履歴ではない
 
-`diff_with`をStage 2の便利機能として残すことはできるが、Provenance Modelの最終実装とはみなさない。
+　`diff_with`をStage 2の便利機能として残すことはできるが、Provenance Modelの最終実装とはみなさない。
 
 ## Evaluation Facts
 
-downstream researchは各stateへ評価結果を関連づける必要がある。
+　downstream researchは各stateへ評価結果を関連づける必要がある。
 
 例:
 
@@ -314,13 +314,13 @@ downstream researchは各stateへ評価結果を関連づける必要がある�
 - human label
 - runtime behavior
 
-Astars coreはこれらの意味やschemaを標準化しない。StateIdをkeyとして外部datasetへ関連づけられること、またはnamespaced annotationを保持できることを検討する。
+　Astars coreはこれらの意味やschemaを標準化しない。StateIdをkeyとして外部datasetへ関連づけられること、またはnamespaced annotationを保持できることを検討する。
 
-core modelへarbitrary metadata storeを入れるかは未決定である。
+　core modelへarbitrary metadata storeを入れるかは未決定である。
 
 ## Export and Reproducibility
 
-研究workflowではlineageを再現可能な形でexportする必要がある。
+　研究workflowではlineageを再現可能な形でexportする必要がある。
 
 最小候補:
 
@@ -332,7 +332,7 @@ core modelへarbitrary metadata storeを入れるかは未決定である。
 - diagnostics summary
 - node correspondence evidence
 
-source全文やtree全体をlineage exportへ埋め込むか、別artifactとして参照するかはStorage Model導入時に決める。
+　source全文やtree全体をlineage exportへ埋め込むか、別artifactとして参照するかはStorage Model導入時に決める。
 
 ## Provenance Invariants
 
@@ -349,7 +349,7 @@ source全文やtree全体をlineage exportへ埋め込むか、別artifactとし
 
 ## Current Stage
 
-現在のRust coreは明示的なProvenance Graphを持たない。
+　現在のRust coreは明示的なProvenance Graphを持たない。
 
 利用可能な限定情報:
 
@@ -357,9 +357,9 @@ source全文やtree全体をlineage exportへ埋め込むか、別artifactとし
 - `EditResult.tree`
 - old/new changed range
 - `unchanged_in` / `unchanged`
-- incremental parseに使うtree-sitter tree
+- incremental parseに使用するtree-sitter tree
 
-これらは単一operation呼び出し中の一時的関係であり、StateId、OperationId、deleted node record、multi-step lineageを保持しない。
+　これらは単一operation呼び出し中の一時的関係であり、StateId、OperationId、deleted node record、multi-step lineageを保持しない。
 
 ## Known Gaps
 
