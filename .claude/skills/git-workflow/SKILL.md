@@ -1,46 +1,46 @@
 ---
 name: git-workflow
-description: Astars の branch・merge・tag の規約とする。branch を作成・merge・tag 付けするときに必ず読む。release unit・versioning・compatibility の規約は release-policy（docs/release/RELEASE_POLICY.ja.md）が定める。
+description: Git リポジトリで変更を開始・分離・記録・統合・公開するときに適用する。ブランチの作成と命名、コミットの粒度とメッセージ、検証、マージ、タグ、操作権限及び既存の変更の保護を規定する。
 ---
 
-# Git Workflow
+# Git ワークフロー
 
-　branch・merge・tag の規約とする。release unit・versioning・compatibility は [docs/release/RELEASE_POLICY.ja.md](../../../docs/release/RELEASE_POLICY.ja.md) が定め、release 作業の具体的な手順は [docs/release/RELEASE_PROCESS.ja.md](../../../docs/release/RELEASE_PROCESS.ja.md) が定める。
+　開発中の変更は `develop` に統合し、正式な公開対象は `main` で管理する。Git の操作は本規約に従い、リリースの配布単位、バージョニング、互換性、公開条件及び公開手順は対象リポジトリのリリース規約に従う。
 
-## Commit
+## 操作権限
 
-- commit は、ユーザーからの明示的な指示があるまで作成しない。ファイルの編集自体は指示を待たずに進めてよい。
-- push・他 branch への merge も同様に、ユーザーからの明示的な指示があるまで行わない。
+　依頼された作業の範囲内で状態確認、作業ブランチの作成・選択、ファイルの編集及び検証を自律的に実施してよい。ただし、次の操作はそれぞれユーザーの明示的な承認を得てから実行する。
 
-## Branch
+| 操作 | 承認の対象 |
+| --- | --- |
+| commit | 記録する差分、変更単位及びコミットメッセージ |
+| push | 共有先のリモート、ブランチ又はタグ |
+| merge | 統合元、統合先及び統合する変更 |
+| tag の作成 | タグ名と対象コミット |
+| リリースの公開 | 公開するバージョンと成果物 |
+| ブランチの削除 | 削除するブランチ |
 
-```mermaid
-flowchart LR
-  Main["main<br/>integration / releasable"]
-  Feature["feature/*"]
-  Release["release/&lt;version&gt;<br/>when needed"]
-  Hotfix["hotfix/*"]
-  Tag["vX.Y.Z"]
+- ある操作の承認は、他の操作の承認を意味しない。コミットの承認だけで push 又は merge を実行しない。
+- 一つの指示に複数の操作が明示されている場合は、承認された各操作だけを実行する。
+- 承認の対象が変わった場合は、変更内容を提示して再承認を得る。
+- ユーザーが変更の実施だけを依頼した場合は、編集と検証までで完了とする。コミット以降は、変更の要点と検証結果を提示して指示を待つ。
 
-  Main --> Feature --> Main
-  Main --> Release --> Main
-  Main --> Hotfix --> Main
-  Main --> Tag
-```
+## 参照規約
 
-- `main` は統合 branch とし、常に build / test 可能な状態を保つ。HEAD が常に最新 release tag と一致する必要はない。
-- `feature/<name>` は一つの明確な scope を持ち、merge 後に閉じる。
-- `release/<version>` は、release 準備を複数 commit で行う場合にだけ使用する。
-- `hotfix/<name>` も通常の review / verification を通して `main` へ戻す。
-- publish 対象 commit は `main` に存在する状態にし、その commit へ tag を付ける。
+　作業に着手する前に、実施する操作に該当する参照規約を読む。作業中に操作を追加する場合は、その操作の規約も読む。
 
-## Merge
+| 参照規約 | 記載内容 | 読む条件 |
+| --- | --- | --- |
+| [ブランチ](references/branches.md) | 常設ブランチ、作業開始時の確認、分岐元、命名 | 作業ブランチを選択・作成・命名する |
+| [コミット](references/commits.md) | 変更単位、メッセージ、検証、ステージ | コミットを提案・作成する |
+| [マージ](references/merges.md) | 統合条件、マージ方式、統合後の検証、ブランチの削除 | マージを提案・実施する、統合済みブランチを削除する |
+| [リリースとタグ](references/releases.md) | リリースの準備、タグ、push、公開 | リリースを準備する、タグを作成・push する、成果物を公開する |
 
-- feature branch を統合 branch へ merge するときは `--no-ff` を使用し、fast-forward merge は行わない。各作業単位の履歴を merge commit として残すためである。
-- 複数の作業単位が 1 つの作業で混在した場合は、branch を作業単位ごとに分け、それぞれを個別に merge する。
+　リリースで `main` に統合する場合は、マージとリリースの両方の規約を読む。
 
-## Tag
+## 競合及び異常時
 
-- tag は `vMAJOR.MINOR.PATCH` 形式の annotated tag とする。
-- tag が指す commit と publish artifact の source を一致させる。
-- tag の移動や、publish 済み tag の上書きをしない。
+- 既存の未コミット変更や他の作業を、無断で stash、reset、clean、checkout 等によって移動・破棄しない。
+- 履歴の書き換え、force push 又は変更内容の破棄を、通常の作業フローの手段として用いない。
+- マージ競合、検証の失敗又は想定外の履歴の分岐が生じた場合は、後続の操作を中断し、発生した状態と対応案をユーザーに提示する。解決に設計判断が必要な場合は合意を得る。
+- 本規約と既存のプロジェクト規約が競合する場合は、どの規約に従うべきか確認する。暗黙に例外フローを追加しない。
