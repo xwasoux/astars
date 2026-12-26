@@ -892,4 +892,106 @@ mod tests {
         assert_eq!(remaining.len(), 1);
         assert_eq!(edit.tree.source_of(remaining[0]), "y = 2");
     }
+
+    // Stage 2 検証タスク（docs/DEVELOPMENT.ja.md の「Stage 2 構造を指定した削除」）: 固定2ケースで
+    // `replace(target, "")` の working bytes を、core の splice 処理を経由しない独立参照関数
+    // `delete_span_bytes` の計算結果と照合する。
+
+    const STAGE2_SOURCE: &str =
+        "def process(x):\n    value = x + 1\n    print(value)\n    return value\n";
+
+    /// 入力 bytes と半開区間 `[start, end)` から `B[..start] + B[end..]` を計算する。
+    /// `SyntaxTree::replace` の splice 実装を呼ばない独立した参照関数。
+    fn delete_span_bytes(source: &[u8], start: usize, end: usize) -> Vec<u8> {
+        let mut expected = Vec::with_capacity(source.len() - (end - start));
+        expected.extend_from_slice(&source[..start]);
+        expected.extend_from_slice(&source[end..]);
+        expected
+    }
+
+    #[test]
+    fn stage2_delete_whole_statement_matches_independent_reference_bytes() {
+        let tree = parse_str(STAGE2_SOURCE, Lang::Python).tree;
+
+        // 対象は construct から解決する: `print(value)` を含む expression_statement。
+        let calls = tree.find("call");
+        assert_eq!(calls.len(), 1, "expected exactly one call node");
+        let stmt = tree
+            .parent_of(calls[0])
+            .expect("call node has a parent statement");
+        assert_eq!(tree.kind_of(stmt), "expression_statement");
+        assert_eq!(tree.source_of(stmt), "print(value)");
+
+        let span = tree.span_of(stmt);
+        let expected = delete_span_bytes(tree.source.as_slice(), span.start_byte, span.end_byte);
+
+        let edit = tree.replace(stmt, "");
+
+        // 照合には core 内部の working bytes 全体を使う（公開 API の `source_of(root)` は
+        // 前後の trivia を含む保証が無いため使わない）。
+        assert_eq!(edit.tree.source, expected);
+        // 入力 state は破壊されない。
+        assert_eq!(tree.source, STAGE2_SOURCE.as_bytes());
+
+        // 実測: 構文診断は無く、代入と return は残り、呼び出し文だけが消える。
+        assert!(edit.tree.diagnostics().is_empty());
+        assert!(edit.tree.find("call").is_empty());
+        let assignments = edit.tree.find("assignment");
+        assert_eq!(assignments.len(), 1);
+        assert_eq!(edit.tree.source_of(assignments[0]), "value = x + 1");
+        let returns = edit.tree.find("return_statement");
+        assert_eq!(returns.len(), 1);
+        assert_eq!(edit.tree.source_of(returns[0]), "return value");
+
+        // 編集前の木は引き続き元の対象とソースを観測できる。
+        assert_eq!(tree.source_of(stmt), "print(value)");
+    }
+
+    #[test]
+    fn stage2_delete_assignment_right_field_matches_independent_reference_bytes() {
+        let tree = parse_str(STAGE2_SOURCE, Lang::Python).tree;
+
+        // 対象は construct から解決する: 代入の `right` field。
+        let assignment = tree.find("assignment")[0];
+        assert_eq!(tree.source_of(assignment), "value = x + 1");
+        let right = tree
+            .child_by_field_name(assignment, "right")
+            .expect("assignment has a right field");
+        assert_eq!(tree.source_of(right), "x + 1");
+
+        let span = tree.span_of(right);
+        let expected = delete_span_bytes(tree.source.as_slice(), span.start_byte, span.end_byte);
+
+        let edit = tree.replace(right, "");
+
+        assert_eq!(edit.tree.source, expected);
+        assert_eq!(tree.source, STAGE2_SOURCE.as_bytes());
+
+        // 実測（判断待ち、docs/DEVELOPMENT.ja.md の「実測と判定」参照）: tree-sitter-python の
+        // grammar は、`value = ` の直後の改行を区切りとして扱わず、後続の `print(value)` を
+        // 同じ assignment の right field として取り込む。診断は 0 件のまま、
+        // `value = \n    print(value)` という、本来の CPython では SyntaxError になる入力が
+        // 構文エラー無しの assignment として観測される。
+        assert!(edit.tree.diagnostics().is_empty());
+        let assignments = edit.tree.find("assignment");
+        assert_eq!(assignments.len(), 1);
+        assert_eq!(
+            edit.tree.source_of(assignments[0]),
+            "value = \n    print(value)"
+        );
+        let merged_right = edit
+            .tree
+            .child_by_field_name(assignments[0], "right")
+            .expect("right field after edit");
+        assert_eq!(edit.tree.kind_of(merged_right), "call");
+        assert_eq!(edit.tree.source_of(merged_right), "print(value)");
+
+        // 独立した expression_statement としての `print(value)` は残らない。
+        assert!(edit.tree.find("call").len() == 1);
+        let returns = edit.tree.find("return_statement");
+        assert_eq!(returns.len(), 1);
+        assert_eq!(edit.tree.source_of(returns[0]), "return value");
+
+        assert_eq!(tree.source_of(right), "x + 1");
+    }
 }

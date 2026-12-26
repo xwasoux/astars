@@ -64,4 +64,10 @@ def process(x):
 
 **実測と判定**
 
-　公開 API の観測と core の照合結果は未記入。各ケースについて対象 commit、実行環境、コマンド、再現コード、期待と実測の差、未確認事項と判断待ちの論点を記録する。恒久的に再現する証拠はテストや example から参照できるようにする。
+　対象 commit: `da4b34a`。実行環境: macOS (Darwin 27.2.0)、Rust 1.92.0、Python 3.14.6（`bindings/python/.venv`、`maturin develop --release` で再ビルド）。再現コードは [examples/python/stage2_delete_verification.py](../examples/python/stage2_delete_verification.py)、core 側の固定2ケーステストは `crates/astars-core/src/syntax.rs` の `stage2_delete_whole_statement_matches_independent_reference_bytes` / `stage2_delete_assignment_right_field_matches_independent_reference_bytes` に置く。実行コマンドは `cargo test -p astars-core --lib stage2`、`python3 examples/python/stage2_delete_verification.py`。
+
+　文全体の削除は、期待・公開 API の実測・core の実測が一致した。`print(value)` を含む `expression_statement`（byte span `(38, 50)`）を `replace(target, "")` した結果は `def process(x):\n    value = x + 1\n    \n    return value\n` で、`delete_bytes(B, 38, 50)` の参照値と一致する。診断は 0 件、`assignment` と `return_statement` はソースを保ったまま残り、`call` は消えた。編集前の木から対象 node のソースも引き続き観測できる。
+
+　右辺のみの削除は、working bytes の一致という期待は成立したが、構文的な結果は期待と異なった。代入の `right` field（`x + 1`、byte span `(28, 33)`）を `replace(target, "")` した結果は `def process(x):\n    value = \n    print(value)\n    return value\n` で、`delete_bytes(B, 28, 33)` の参照値と一致する。一方、診断は 0 件のままで、`print(value)` 文は独立した文としては残らず、tree-sitter-python の grammar が `value = ` 直後の改行を区切りとして扱わずに同じ `assignment` の `right` field（`call` kind）へ取り込んだ。この bytes 列を `parse_str` で独立に新規 parse しても同じ構造になるため、incremental re-parse 特有の現象ではなく grammar 自体の振る舞いである。実際、同じ bytes 列を CPython の `compile()` に渡すと `SyntaxError: invalid syntax` になる。したがって tree-sitter-python の診断（`has_error()` 由来）は、CPython が受理する構文かどうかの判定には使えない場合がある。
+
+　未確認・判断待ち: (1) この grammar 上の merge は `value = ` と次行の式が同じ indent で続く場合に一般的に起きるのか、他の演算子・複数行にわたる場合も同様かは未検証。(2) 診断が実質的に不完全な構文を見逃す今回のケースが、Stage 2 の「結果が構文不完全でも診断を観測できる」契約（[ソース削除の契約](DESIGN.ja.md#ソース削除の契約)）にとって許容できる gap か、診断側の対応が必要かはユーザー判断待ち。(3) 行全体を削除する専用仕様が必要かは、Case A で意図しない空行が残る以外の問題が実測されていないため、現時点では不要と判断する余地がある。
